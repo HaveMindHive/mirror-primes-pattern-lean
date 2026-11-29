@@ -9,8 +9,20 @@ public import MirrorNumbersAll.FableImprovements
 public import MirrorNumbersAll.WallWalkSix
 public import MirrorNumbersAll.MidpointSeat
 public import MirrorNumbersAll.LongHand
+public import MirrorNumbersAll.SeamHands
 
 @[expose] public section
+
+/-- THE STEP LAW: for odd N >= 5, H(N) - H(N - 2) = (clean splits of the even seat N - 1) - (clean
+splits of N). -/
+theorem step_law (N : ℕ) (h5 : 5 ≤ N) (hodd : N % 2 = 1) :
+    (handCount N : ℤ) - handCount (N - 2) = cleanCount (N - 1) - cleanCount N :=
+  SeamHands.step_law N h5 hodd
+
+/-- THE HAND LAW: N in k parts forces a hand exactly when k is odd and the leftover is odd. -/
+theorem hand_law (N k : ℕ) (hk : 1 ≤ k) :
+    ForcedHand N k ↔ (k % 2 = 1 ∧ leftover N k % 2 = 1) :=
+  SeamHands.hand_law N k hk
 
 /-- THE HAND-OFF IN LONG HAND: for primes 3 < p < q = p + 2h, the centre p + h splits clean into halves
 exactly when the half gap h does not, and splits clean into thirds exactly when the half gap does not. -/
@@ -79,6 +91,8 @@ theorem walk_names_the_primes (N : ℕ) :
 theorem walk_count (N : ℕ) (hN : 3 ≤ N) : (walk N).length + 2 = Nat.primeCounting N :=
   WallWalkSix.walk_count N hN
 
+#print axioms step_law
+#print axioms hand_law
 #print axioms longhand_hand_off
 #print axioms longhand_next_prime
 #print axioms longhand_prime

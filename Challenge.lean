@@ -3,7 +3,7 @@ module
 Challenge.lean (TRUSTED, Mathlib-only): Turaq Rayn-McLean's laws between consecutive primes (the hand-off,
 the centre and half gap, the hop) and the walk that names the primes from 2 and 3 alone. The walk is
 defined here in full (onWing, wallOf, lands, walk), with the seam long hand (leftover, seamTerm, longHand,
-IsForm, CleanSplit); the Solution must define them identically. Each
+IsForm, CleanSplit) and its hands (SelfMirror, ForcedHand, handCount, cleanCount); the Solution must define them identically. Each
 statement has proof `sorry`; Solution.lean proves them from MirrorNumbersAll.
 -/
 public import Mathlib
@@ -45,6 +45,35 @@ def IsForm (N k : ℕ) (S : Finset ℕ) : Prop := S ⊆ Finset.Ioo 0 k ∧ S.car
 /-- A clean split of N into k parts: a form whose every seam term is 0. -/
 def CleanSplit (N k : ℕ) : Prop :=
   ∃ S : Finset ℕ, IsForm N k S ∧ ∀ i ∈ Finset.Ioo 0 k, seamTerm N k S i = 0
+
+/-- A form of N in k parts that is its own mirror: its filled seams are carried onto themselves by
+seam i ↦ seam k - i. -/
+def SelfMirror (N k : ℕ) : Prop :=
+  ∃ S : Finset ℕ, IsForm N k S ∧ S.image (fun i => k - i) = S
+
+/-- N in k parts forces a hand: no form of it is its own mirror. -/
+def ForcedHand (N k : ℕ) : Prop := ¬ SelfMirror N k
+
+open Classical in
+/-- H(N): the number of odd k with 3 <= k < N for which N in k parts forces a hand. -/
+noncomputable def handCount (N : ℕ) : ℕ :=
+  ((Finset.range N).filter (fun k => 3 ≤ k ∧ k % 2 = 1 ∧ ForcedHand N k)).card
+
+open Classical in
+/-- The clean splits of n over odd k with 3 <= k < n. -/
+noncomputable def cleanCount (n : ℕ) : ℕ :=
+  ((Finset.range n).filter (fun k => 3 ≤ k ∧ k % 2 = 1 ∧ CleanSplit n k)).card
+
+/-- THE STEP LAW: for odd N >= 5, H(N) - H(N - 2) = (clean splits of the even seat N - 1) - (clean
+splits of N). -/
+theorem step_law (N : ℕ) (h5 : 5 ≤ N) (hodd : N % 2 = 1) :
+    (handCount N : ℤ) - handCount (N - 2) = cleanCount (N - 1) - cleanCount N := by
+  sorry
+
+/-- THE HAND LAW: N in k parts forces a hand exactly when k is odd and the leftover is odd. -/
+theorem hand_law (N k : ℕ) (hk : 1 ≤ k) :
+    ForcedHand N k ↔ (k % 2 = 1 ∧ leftover N k % 2 = 1) := by
+  sorry
 
 /-- THE HAND-OFF IN LONG HAND: for primes 3 < p < q = p + 2h, the centre p + h splits clean into halves
 exactly when the half gap h does not, and splits clean into thirds exactly when the half gap does not. -/

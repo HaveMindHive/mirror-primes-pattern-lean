@@ -19,6 +19,7 @@ public import MirrorNumbersAll.WallWalk
 public import MirrorNumbersAll.WallWalkSix
 public import MirrorNumbersAll.MidpointSeat
 public import MirrorNumbersAll.LongHand
+public import MirrorNumbersAll.SeamHands
 public import MirrorNumbersAll.Upgrades
 public import MirrorNumbersAll.PySRFinds
 public import MirrorNumbersAll.WallFormula

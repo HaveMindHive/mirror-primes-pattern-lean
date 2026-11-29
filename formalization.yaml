@@ -7,9 +7,14 @@ project:
     seam long hand (Seams, Hands and the Compound Skew, Zenodo 10.5281/zenodo.24642414). The long hand
     writes N in k parts as 2k - 1 terms (part, seam, part, ...); each part holds N / k, the leftover sits one
     member per seam, a seam term is its member's place or 0 for a clean cut, and a clean split is a form
-    whose seams are all 0. Challenge.lean defines the long hand; the library also proves the paper's worked
-    examples of the long hand by evaluation (for example 10 in thirds = 3,4,3,0,3).
-    Compared: (1) longhand_hand_off: between consecutive primes 3 < p < q = p + 2h, the centre p + h splits
+    whose seams are all 0. Seat i mirrors seat k - i; a form mirrors itself when its filled seams are
+    carried onto themselves, and a split forces a hand when no form mirrors itself. Challenge.lean defines
+    the long hand and its hands; the library also proves the paper's worked examples by evaluation (for
+    example 10 in thirds = 3,4,3,0,3). Compared, leading with the laws of the hands:
+    (A) step_law: for odd N >= 5, with H(N) the number of odd k (3 <= k < N) for which N in k parts forces a
+    hand, H(N) - H(N - 2) = (clean splits of the even seat N - 1) - (clean splits of N), clean splits
+    counted over odd k with 3 <= k < n (at a prime seat N has no clean split, so H only climbs there). (B) hand_law: N in
+    k parts forces a hand exactly when k is odd and the leftover is odd. (1) longhand_hand_off: between consecutive primes 3 < p < q = p + 2h, the centre p + h splits
     clean into halves exactly when the half gap h does not, and into thirds exactly when h does not.
     (2) longhand_next_prime: q = p + 2h is the next prime exactly when q has no clean split into r parts for
     any prime block r with r * r <= q, and every odd seat between has a clean split for some such block.
@@ -27,7 +32,7 @@ project:
   license: "MIT"
 
 sources:
-  - title: "The Mirror Primes Pattern: the seam long hand, the hand-off, the midpoint and the walk"
+  - title: "The Mirror Primes Pattern: the seam long hand and its hands, the hand-off, the midpoint and the walk"
     authors:
       - "Turaq Rayn-McLean"
     type: "original-proof"
@@ -65,12 +70,22 @@ classification:
 
 status:
   scope: >-
-    The nine compared theorems in Challenge.lean (with the walk's definitions onWing, wallOf, lands, walk and the long hand's leftover, seamTerm, longHand, IsForm, CleanSplit stated in full there) are fully proved in Solution.lean from the
+    The eleven compared theorems in Challenge.lean (with the walk's definitions onWing, wallOf, lands, walk and the long hand's leftover, seamTerm, longHand, IsForm, CleanSplit and its hands SelfMirror, ForcedHand, handCount, cleanCount stated in full there) are fully proved in Solution.lean from the
     MirrorNumbersAll library (25 modules, about 6300 lines), with no sorry.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
+    - declaration: "step_law"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "hand_law"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
     - declaration: "longhand_hand_off"
       file: "Solution.lean"
       sorry_count: 0
@@ -135,7 +150,8 @@ fidelity:
   divergences: >-
     In the long hand a form is a set S of seams (subsets of 1 .. k - 1) of size N - k (N / k); a seam term is
     i (N / k) + (filled seams before i) + 1 for a filled seam i, else 0. CleanSplit N k holds exactly when
-    k divides N (LongHand.clean_iff_dvd, proved in the library). Statements about consecutive primes take
+    k divides N (LongHand.clean_iff_dvd, proved in the library). SelfMirror N k asks for a form S whose image
+    under i -> k - i is S; handCount and cleanCount count over odd k with 3 <= k < N (resp. < n). Statements about consecutive primes take
     the half gap h through q = p + 2h. The wall law uses integer coordinates with (r : Int) = 6kr + fr. In
     the walk's definition a seat's index and facing are (n / 6, +1) when n = 1 (mod 6) and (n / 6 + 1, -1)
     when n = 5 (mod 6); the walk's list starts at 5 and walk_count adds 2 and 3. Only the standard axioms
@@ -151,6 +167,22 @@ review:
 
 alignment:
   statements:
+    - source: "The step law of hands"
+      lean: "step_law"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: For odd N >= 5, let H(N) be the number of odd k with 3 <= k < N for which N
+        in k parts has no form that is its own mirror. Then H(N) - H(N - 2) equals the number of odd
+        k with 3 <= k < N - 1 for which N - 1 has a clean split into k parts, minus the number of
+        odd k with 3 <= k < N for which N has one.
+    - source: "The hand law"
+      lean: "hand_law"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: N in k parts (k >= 1) has no form that is its own mirror exactly when k is
+        odd and the leftover N - k (N / k) is odd.
     - source: "The hand-off, in long hand"
       lean: "longhand_hand_off"
       module: "Challenge"

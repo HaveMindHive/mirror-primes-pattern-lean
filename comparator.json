@@ -2,6 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "step_law",
+    "hand_law",
     "longhand_hand_off",
     "longhand_next_prime",
     "longhand_prime",
