@@ -2,7 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "hand_off_primes",
+    "longhand_hand_off",
+    "longhand_next_prime",
+    "longhand_prime",
     "midpoint_seats_next_prime",
     "centre_fixes_half_gap",
     "hop_and_hand_off",

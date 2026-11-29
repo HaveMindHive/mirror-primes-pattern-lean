@@ -2,7 +2,8 @@ module
 /-
 Challenge.lean (TRUSTED, Mathlib-only): Turaq Rayn-McLean's laws between consecutive primes (the hand-off,
 the centre and half gap, the hop) and the walk that names the primes from 2 and 3 alone. The walk is
-defined here in full (onWing, wallOf, lands, walk); the Solution must define it identically. Each
+defined here in full (onWing, wallOf, lands, walk), with the seam long hand (leftover, seamTerm, longHand,
+IsForm, CleanSplit); the Solution must define them identically. Each
 statement has proof `sorry`; Solution.lean proves them from MirrorNumbersAll.
 -/
 public import Mathlib
@@ -27,10 +28,43 @@ def walk : ℕ → List ℕ
         (walk N).all (fun r => !decide (r * r ≤ N + 1) || !lands r (N + 1))
     then walk N ++ [N + 1] else walk N
 
-/-- THE HAND-OFF: for primes 3 < p < q = p + 2h, the split hands each small mirror to exactly one of
-its centre p + h and its half gap h: one of the two is even, and exactly one is on the 3-mirror. -/
-theorem hand_off_primes (p q h : ℕ) (hp : p.Prime) (hq : q.Prime) (h3 : 3 < p) (hh : q = p + 2 * h) :
-    (((p + h) % 2 = 0) ↔ ¬ (h % 2 = 0)) ∧ (((p + h) % 3 = 0) ↔ ¬ (h % 3 = 0)) := by
+/-- The leftover of N in k parts. -/
+def leftover (N k : ℕ) : ℕ := N - k * (N / k)
+
+/-- The term of seam i in the form S of N in k parts: the place of its member, or 0 for a clean cut. -/
+def seamTerm (N k : ℕ) (S : Finset ℕ) (i : ℕ) : ℕ :=
+  if i ∈ S then i * (N / k) + (S.filter (· < i)).card + 1 else 0
+
+/-- The long hand of N in k parts with filled seams S: part, seam, part, ..., part (2k - 1 terms). -/
+def longHand (N k : ℕ) (S : Finset ℕ) : List ℕ :=
+  (List.range k).flatMap (fun i => if i + 1 < k then [N / k, seamTerm N k S (i + 1)] else [N / k])
+
+/-- A form of N in k parts: its filled seams are seams 1 .. k - 1, as many as the leftover. -/
+def IsForm (N k : ℕ) (S : Finset ℕ) : Prop := S ⊆ Finset.Ioo 0 k ∧ S.card = leftover N k
+
+/-- A clean split of N into k parts: a form whose every seam term is 0. -/
+def CleanSplit (N k : ℕ) : Prop :=
+  ∃ S : Finset ℕ, IsForm N k S ∧ ∀ i ∈ Finset.Ioo 0 k, seamTerm N k S i = 0
+
+/-- THE HAND-OFF IN LONG HAND: for primes 3 < p < q = p + 2h, the centre p + h splits clean into halves
+exactly when the half gap h does not, and splits clean into thirds exactly when the half gap does not. -/
+theorem longhand_hand_off (p q h : ℕ) (hp : p.Prime) (hq : q.Prime) (h3 : 3 < p) (hh : q = p + 2 * h) :
+    (CleanSplit (p + h) 2 ↔ ¬ CleanSplit h 2) ∧ (CleanSplit (p + h) 3 ↔ ¬ CleanSplit h 3) := by
+  sorry
+
+/-- SEATING THE NEXT PRIME IN LONG HAND: from a prime p > 3, q = p + 2h is the next prime exactly when q
+has no clean split into r parts for any prime block r with r * r <= q, and every odd seat p + 2j with
+0 < j < h has a clean split into r parts for some prime block r with r * r <= p + 2j. -/
+theorem longhand_next_prime (p h : ℕ) (hp : p.Prime) (h3 : 3 < p) (hh : 0 < h) :
+    ((p + 2 * h).Prime ∧ ∀ n, p < n → n < p + 2 * h → ¬ n.Prime) ↔
+      ((∀ r : ℕ, r.Prime → r * r ≤ p + 2 * h → ¬ CleanSplit (p + 2 * h) r) ∧
+        ∀ j, 0 < j → j < h → ∃ r : ℕ, r.Prime ∧ r * r ≤ p + 2 * j ∧ CleanSplit (p + 2 * j) r) := by
+  sorry
+
+/-- A NUMBER WITH NO EQUAL SPLIT IS A PRIME: N >= 2 is prime exactly when it has no clean split into
+k parts for 1 < k < N. -/
+theorem longhand_prime (N : ℕ) (h2 : 2 ≤ N) :
+    N.Prime ↔ ∀ k, 1 < k → k < N → ¬ CleanSplit N k := by
   sorry
 
 /-- SEATING AT THE MIDPOINT: from a prime p > 3, q = p + 2h is the next prime exactly when no prime

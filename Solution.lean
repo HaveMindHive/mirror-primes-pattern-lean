@@ -8,14 +8,30 @@ public import MirrorNumbersAll.PrimeHandOff
 public import MirrorNumbersAll.FableImprovements
 public import MirrorNumbersAll.WallWalkSix
 public import MirrorNumbersAll.MidpointSeat
+public import MirrorNumbersAll.LongHand
 
 @[expose] public section
 
-/-- THE HAND-OFF: for primes 3 < p < q = p + 2h, the split hands each small mirror to exactly one of
-its centre p + h and its half gap h: one of the two is even, and exactly one is on the 3-mirror. -/
-theorem hand_off_primes (p q h : ℕ) (hp : p.Prime) (hq : q.Prime) (h3 : 3 < p) (hh : q = p + 2 * h) :
-    (((p + h) % 2 = 0) ↔ ¬ (h % 2 = 0)) ∧ (((p + h) % 3 = 0) ↔ ¬ (h % 3 = 0)) :=
-  PrimeHandOff.hand_off_primes p q h hp hq h3 hh
+/-- THE HAND-OFF IN LONG HAND: for primes 3 < p < q = p + 2h, the centre p + h splits clean into halves
+exactly when the half gap h does not, and splits clean into thirds exactly when the half gap does not. -/
+theorem longhand_hand_off (p q h : ℕ) (hp : p.Prime) (hq : q.Prime) (h3 : 3 < p) (hh : q = p + 2 * h) :
+    (CleanSplit (p + h) 2 ↔ ¬ CleanSplit h 2) ∧ (CleanSplit (p + h) 3 ↔ ¬ CleanSplit h 3) :=
+  LongHand.longhand_hand_off p q h hp hq h3 hh
+
+/-- SEATING THE NEXT PRIME IN LONG HAND: from a prime p > 3, q = p + 2h is the next prime exactly when q
+has no clean split into r parts for any prime block r with r * r <= q, and every odd seat p + 2j with
+0 < j < h has a clean split into r parts for some prime block r with r * r <= p + 2j. -/
+theorem longhand_next_prime (p h : ℕ) (hp : p.Prime) (h3 : 3 < p) (hh : 0 < h) :
+    ((p + 2 * h).Prime ∧ ∀ n, p < n → n < p + 2 * h → ¬ n.Prime) ↔
+      ((∀ r : ℕ, r.Prime → r * r ≤ p + 2 * h → ¬ CleanSplit (p + 2 * h) r) ∧
+        ∀ j, 0 < j → j < h → ∃ r : ℕ, r.Prime ∧ r * r ≤ p + 2 * j ∧ CleanSplit (p + 2 * j) r) :=
+  LongHand.longhand_next_prime p h hp h3 hh
+
+/-- A NUMBER WITH NO EQUAL SPLIT IS A PRIME: N >= 2 is prime exactly when it has no clean split into
+k parts for 1 < k < N. -/
+theorem longhand_prime (N : ℕ) (h2 : 2 ≤ N) :
+    N.Prime ↔ ∀ k, 1 < k → k < N → ¬ CleanSplit N k :=
+  LongHand.longhand_prime N h2
 
 /-- SEATING AT THE MIDPOINT: from a prime p > 3, q = p + 2h is the next prime exactly when no prime
 block r with r * r <= q sits the centre p + h on the mirror seat -h, and for every 0 < j < h some prime
@@ -63,7 +79,9 @@ theorem walk_names_the_primes (N : ℕ) :
 theorem walk_count (N : ℕ) (hN : 3 ≤ N) : (walk N).length + 2 = Nat.primeCounting N :=
   WallWalkSix.walk_count N hN
 
-#print axioms hand_off_primes
+#print axioms longhand_hand_off
+#print axioms longhand_next_prime
+#print axioms longhand_prime
 #print axioms midpoint_seats_next_prime
 #print axioms centre_fixes_half_gap
 #print axioms hop_and_hand_off
