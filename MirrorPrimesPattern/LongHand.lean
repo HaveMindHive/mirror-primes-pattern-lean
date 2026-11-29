@@ -1,8 +1,8 @@
 module
 
 public import Mathlib
-public import MirrorNumbersAll.PrimeHandOff
-public import MirrorNumbersAll.MidpointSeat
+public import MirrorPrimesPattern.PrimeHandOff
+public import MirrorPrimesPattern.MidpointSeat
 
 @[expose] public section
 

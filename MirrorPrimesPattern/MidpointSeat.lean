@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import MirrorNumbersAll.FableImprovements
+public import MirrorPrimesPattern.FableImprovements
 
 @[expose] public section
 

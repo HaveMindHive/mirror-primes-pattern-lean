@@ -4,7 +4,7 @@ Challenge.lean (TRUSTED, Mathlib-only): Turaq Rayn-McLean's laws between consecu
 the centre and half gap, the hop) and the walk that names the primes from 2 and 3 alone. The walk is
 defined here in full (onWing, wallOf, lands, walk), with the seam long hand (leftover, seamTerm, longHand,
 IsForm, CleanSplit) and its hands (SelfMirror, ForcedHand, handCount, cleanCount); the Solution must define them identically. Each
-statement has proof `sorry`; Solution.lean proves them from MirrorNumbersAll.
+statement has proof `sorry`; Solution.lean proves them from MirrorPrimesPattern.
 -/
 public import Mathlib
 

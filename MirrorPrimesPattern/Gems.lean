@@ -1,9 +1,9 @@
 module
 
 public import Mathlib
-public import MirrorNumbersAll.TwoMirrors
-public import MirrorNumbersAll.UnifiedCode
-public import MirrorNumbersAll.WallMirror
+public import MirrorPrimesPattern.TwoMirrors
+public import MirrorPrimesPattern.UnifiedCode
+public import MirrorPrimesPattern.WallMirror
 
 @[expose] public section
 

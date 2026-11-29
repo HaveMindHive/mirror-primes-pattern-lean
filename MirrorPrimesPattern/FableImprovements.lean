@@ -1,9 +1,9 @@
 module
 
 public import Mathlib
-public import MirrorNumbersAll.PrimeHandOff
-public import MirrorNumbersAll.WallWalk
-public import MirrorNumbersAll.WallFormula
+public import MirrorPrimesPattern.PrimeHandOff
+public import MirrorPrimesPattern.WallWalk
+public import MirrorPrimesPattern.WallFormula
 
 @[expose] public section
 

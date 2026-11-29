@@ -1,8 +1,8 @@
 module
 
 public import Mathlib
-public import MirrorNumbersAll.TwoMirrors
-public import MirrorNumbersAll.RatioTwoLine
+public import MirrorPrimesPattern.TwoMirrors
+public import MirrorPrimesPattern.RatioTwoLine
 
 @[expose] public section
 

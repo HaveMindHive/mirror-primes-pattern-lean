@@ -71,7 +71,7 @@ classification:
 status:
   scope: >-
     The eleven compared theorems in Challenge.lean (with the walk's definitions onWing, wallOf, lands, walk and the long hand's leftover, seamTerm, longHand, IsForm, CleanSplit and its hands SelfMirror, ForcedHand, handCount, cleanCount stated in full there) are fully proved in Solution.lean from the
-    MirrorNumbersAll library (25 modules, about 6300 lines), with no sorry.
+    MirrorPrimesPattern library (25 modules, about 6300 lines), with no sorry.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]

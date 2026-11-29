@@ -1,15 +1,15 @@
 module
 /-
-Solution.lean (UNTRUSTED): the statements of Challenge.lean, verbatim, each proved by the MirrorNumbersAll
+Solution.lean (UNTRUSTED): the statements of Challenge.lean, verbatim, each proved by the MirrorPrimesPattern
 library (PrimeHandOff, FableImprovements, WallWalkSix). The walk's definitions come from WallWalkSix.
 -/
 public import Mathlib
-public import MirrorNumbersAll.PrimeHandOff
-public import MirrorNumbersAll.FableImprovements
-public import MirrorNumbersAll.WallWalkSix
-public import MirrorNumbersAll.MidpointSeat
-public import MirrorNumbersAll.LongHand
-public import MirrorNumbersAll.SeamHands
+public import MirrorPrimesPattern.PrimeHandOff
+public import MirrorPrimesPattern.FableImprovements
+public import MirrorPrimesPattern.WallWalkSix
+public import MirrorPrimesPattern.MidpointSeat
+public import MirrorPrimesPattern.LongHand
+public import MirrorPrimesPattern.SeamHands
 
 @[expose] public section
 

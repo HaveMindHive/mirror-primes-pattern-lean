@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import MirrorNumbersAll.RuleHierarchy
+public import MirrorPrimesPattern.RuleHierarchy
 
 @[expose] public section
 

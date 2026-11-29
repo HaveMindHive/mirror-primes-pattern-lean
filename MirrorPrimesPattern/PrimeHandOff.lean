@@ -1,11 +1,11 @@
 module
 
 public import Mathlib
-public import MirrorNumbersAll.HandOff
-public import MirrorNumbersAll.TwoZero
-public import MirrorNumbersAll.TheSolve
-public import MirrorNumbersAll.RatioTwoLine
-public import MirrorNumbersAll.TwoMirrors
+public import MirrorPrimesPattern.HandOff
+public import MirrorPrimesPattern.TwoZero
+public import MirrorPrimesPattern.TheSolve
+public import MirrorPrimesPattern.RatioTwoLine
+public import MirrorPrimesPattern.TwoMirrors
 
 @[expose] public section
 

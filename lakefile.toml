@@ -1,6 +1,6 @@
-name = "mirror_numbers_all"
+name = "mirror_primes_pattern"
 version = "0.1.0"
-defaultTargets = ["MirrorNumbersAll", "Challenge", "Solution"]
+defaultTargets = ["MirrorPrimesPattern", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -13,7 +13,7 @@ scope = "leanprover-community"
 rev = "v4.36.0-rc2"
 
 [[lean_lib]]
-name = "MirrorNumbersAll"
+name = "MirrorPrimesPattern"
 
 [[lean_lib]]
 name = "Challenge"

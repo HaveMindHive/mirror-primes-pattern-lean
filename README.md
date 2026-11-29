@@ -6,7 +6,7 @@ Lean 4 / Mathlib formalization of Turaq Rayn-McLean's method for the primes patt
   in Which No Unit Is Lost, with a Fold Notation for Numbers*, https://doi.org/10.5281/zenodo.24515599
 - Toolchain: `leanprover/lean4:v4.36.0-rc2`, Mathlib `v4.36.0-rc2`. Every source file uses the Lean module system.
 - `Challenge.lean` defines the walk (`onWing`, `wallOf`, `lands`, `walk`) and the seam long hand (`leftover`, `seamTerm`, `longHand`, `IsForm`, `CleanSplit`) with its hands (`SelfMirror`, `ForcedHand`, `handCount`, `cleanCount`), and states the eleven compared theorems (`step_law`, `hand_law`, `longhand_hand_off`, `longhand_next_prime`, `longhand_prime`, `midpoint_seats_next_prime`, `centre_fixes_half_gap`, `hop_and_hand_off`, `wall_law`, `walk_names_the_primes`, `walk_count`);
-  `Solution.lean` proves them from the `MirrorNumbersAll` library; `comparator.json` selects them.
+  `Solution.lean` proves them from the `MirrorPrimesPattern` library; `comparator.json` selects them.
 - Metadata, plain-language statements and production notes: `formalization.yaml`.
 - Licence: MIT (`LICENSE`).
 

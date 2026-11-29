@@ -1,9 +1,9 @@
 module
 
 public import Mathlib
-public import MirrorNumbersAll.Upgrades
-public import MirrorNumbersAll.FableImprovements
-public import MirrorNumbersAll.TwoZero
+public import MirrorPrimesPattern.Upgrades
+public import MirrorPrimesPattern.FableImprovements
+public import MirrorPrimesPattern.TwoZero
 
 @[expose] public section
 

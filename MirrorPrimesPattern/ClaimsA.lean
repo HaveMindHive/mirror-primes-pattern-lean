@@ -1,10 +1,10 @@
 module
 
 public import Mathlib
-public import MirrorNumbersAll.Upgrades
-public import MirrorNumbersAll.PrimeHandOff
-public import MirrorNumbersAll.PySRFinds
-public import MirrorNumbersAll.UnitCountingLaws
+public import MirrorPrimesPattern.Upgrades
+public import MirrorPrimesPattern.PrimeHandOff
+public import MirrorPrimesPattern.PySRFinds
+public import MirrorPrimesPattern.UnitCountingLaws
 
 @[expose] public section
 

@@ -1,8 +1,8 @@
 module
 
 public import Mathlib
-public import MirrorNumbersAll.PrimeHandOff
-public import MirrorNumbersAll.Gems
+public import MirrorPrimesPattern.PrimeHandOff
+public import MirrorPrimesPattern.Gems
 
 @[expose] public section
 

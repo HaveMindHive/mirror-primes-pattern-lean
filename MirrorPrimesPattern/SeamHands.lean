@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import MirrorNumbersAll.LongHand
+public import MirrorPrimesPattern.LongHand
 
 @[expose] public section
 

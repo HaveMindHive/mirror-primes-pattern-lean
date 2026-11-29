@@ -1,8 +1,8 @@
 module
 
 public import Mathlib
-public import MirrorNumbersAll.TheSolve
-public import MirrorNumbersAll.Gems
+public import MirrorPrimesPattern.TheSolve
+public import MirrorPrimesPattern.Gems
 
 @[expose] public section
 
