@@ -1,7 +1,7 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["wall_walk", "wall_formula", "nth_prime_formula"],
+  "theorem_names": ["wall_law", "wall_walk", "walk_names_the_primes", "walk_count"],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true

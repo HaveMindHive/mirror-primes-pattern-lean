@@ -1,18 +1,17 @@
-# comparator run 11-29-2026 (macOS, landrun passthrough = NO sandbox; nanoda enabled)
-# COMPARATOR_LANDRUN=landrun-passthrough-macos COMPARATOR_LEAN4EXPORT=lean4export-v4.36.0-rc2 COMPARATOR_NANODA=nanoda_bin lake env comparator comparator.json
 Building Challenge
-⚠ [18178/18180] Replayed Challenge
-warning: Challenge.lean:13:8: declaration uses `sorry`
-warning: Challenge.lean:20:8: declaration uses `sorry`
-warning: Challenge.lean:26:8: declaration uses `sorry`
+⚠ [18178/18180] Built Challenge (1.0s)
+warning: Challenge.lean:29:8: declaration uses `sorry`
+warning: Challenge.lean:35:8: declaration uses `sorry`
+warning: Challenge.lean:44:8: declaration uses `sorry`
+warning: Challenge.lean:49:8: declaration uses `sorry`
 Build completed successfully (18180 jobs).
-Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, wall_walk, wall_formula, nth_prime_formula, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, wall_law, wall_walk, walk_names_the_primes, walk_count, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
 Building Solution
-⚠ [18180/18202] Replayed MirrorNumbersAll.TwoZero
+⚠ [18180/18206] Replayed MirrorNumbersAll.TwoZero
 warning: MirrorNumbersAll/TwoZero.lean:105:128: Unused tactic linter: `done` does not change the goal.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18190/18202] Replayed MirrorNumbersAll.UnifiedCode
+⚠ [18190/18206] Replayed MirrorNumbersAll.UnifiedCode
 warning: MirrorNumbersAll/UnifiedCode.lean:271:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
@@ -51,15 +50,13 @@ warning: MirrorNumbersAll/UnifiedCode.lean:289:17: `if_neg` has been deprecated:
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ℹ [18200/18202] Replayed Solution
-info: Solution.lean:27:0: 'wall_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:28:0: 'wall_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:29:0: 'nth_prime_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:30:0: 'WallWalk.wall_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:31:0: 'WallFormula.wall_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:32:0: 'WallFormula.nth_prime_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (18202 jobs).
-Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, wall_walk, wall_formula, nth_prime_formula, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Solution
+ℹ [18204/18206] Replayed Solution
+info: Solution.lean:37:0: 'wall_law' depends on axioms: [propext, Quot.sound]
+info: Solution.lean:38:0: 'wall_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:39:0: 'walk_names_the_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:40:0: 'walk_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18206 jobs).
+Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, wall_law, wall_walk, walk_names_the_primes, walk_count, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Solution
 Running nanoda kernel on solution
 nanoda kernel accepts the solution
 Running Lean default kernel on solution.

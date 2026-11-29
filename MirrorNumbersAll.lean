@@ -16,6 +16,7 @@ public import MirrorNumbersAll.UnifiedCode
 public import MirrorNumbersAll.PrimeHandOff
 public import MirrorNumbersAll.Gems
 public import MirrorNumbersAll.WallWalk
+public import MirrorNumbersAll.WallWalkThirty
 public import MirrorNumbersAll.Upgrades
 public import MirrorNumbersAll.PySRFinds
 public import MirrorNumbersAll.WallFormula
