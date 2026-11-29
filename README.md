@@ -1,6 +1,6 @@
 # The Mirror Primes Pattern
 
-Lean 4 / Mathlib formalization of Turaq Rayn-McLean's method for the primes pattern, stated in his seam long hand: the step law and the hand law of the long hand's hands, the hand-off between consecutive primes, seating the next prime at the midpoint, the hop, the wall law, and the walk that, run from 2 and 3 alone, names exactly the primes in order.
+Lean 4 / Mathlib formalization of Turaq Rayn-McLean's method for the primes pattern, stated in his seam long hand: the step law and the hand law of the long hand's hands, the hand-off between two primes, seating the next prime at the midpoint, the hop, the wall law, and the walk that, run from 2 and 3 alone, names exactly the primes in order.
 
 - Companion preprint (states the wall walk from v5.4 on; latest v5.9): *1 x 1 = 2 and 0/0 = 1: A Counting System
   in Which No Unit Is Lost, with a Fold Notation for Numbers*, https://doi.org/10.5281/zenodo.24515599

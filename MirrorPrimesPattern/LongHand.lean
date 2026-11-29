@@ -17,7 +17,7 @@ A clean split is a form whose seams are all 0.
 
 * `clean_iff_dvd`      : N splits clean into k parts exactly when k divides N.
 * `longhand_prime`     : N >= 2 is prime exactly when it has no clean split into k parts, 1 < k < N.
-* `longhand_hand_off`  : between consecutive primes, the centre splits clean into halves exactly when the
+* `longhand_hand_off`  : for any two primes p > 3 and q = p + 2h, the centre splits clean into halves exactly when the
                          half gap does not, and into thirds exactly when the half gap does not.
 * `longhand_next_prime`: from a prime p > 3, q = p + 2h is the next prime exactly when q has no clean
                          split into r parts for any prime block r with r * r <= q, and every odd seat

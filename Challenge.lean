@@ -1,6 +1,6 @@
 module
 /-
-Challenge.lean (TRUSTED, Mathlib-only): Turaq Rayn-McLean's laws between consecutive primes (the hand-off,
+Challenge.lean (TRUSTED, Mathlib-only): Turaq Rayn-McLean's laws between two primes (the hand-off,
 the centre and half gap, the hop) and the walk that names the primes from 2 and 3 alone. The walk is
 defined here in full (onWing, wallOf, lands, walk), with the seam long hand (leftover, seamTerm, longHand,
 IsForm, CleanSplit) and its hands (SelfMirror, ForcedHand, handCount, cleanCount); the Solution must define them identically. Each
@@ -75,7 +75,8 @@ theorem hand_law (N k : ℕ) (hk : 1 ≤ k) :
     ForcedHand N k ↔ (k % 2 = 1 ∧ leftover N k % 2 = 1) := by
   sorry
 
-/-- THE HAND-OFF IN LONG HAND: for primes 3 < p < q = p + 2h, the centre p + h splits clean into halves
+/-- THE HAND-OFF IN LONG HAND: for primes p > 3 and q = p + 2h (any two such primes, consecutive or not;
+h = 0 allowed), the centre p + h splits clean into halves
 exactly when the half gap h does not, and splits clean into thirds exactly when the half gap does not. -/
 theorem longhand_hand_off (p q h : ℕ) (hp : p.Prime) (hq : q.Prime) (h3 : 3 < p) (hh : q = p + 2 * h) :
     (CleanSplit (p + h) 2 ↔ ¬ CleanSplit h 2) ∧ (CleanSplit (p + h) 3 ↔ ¬ CleanSplit h 3) := by
@@ -106,7 +107,8 @@ theorem midpoint_seats_next_prime (p h : ℕ) (hp : p.Prime) (h3 : 3 < p) (hh : 
           (((p + j : ℕ) : ℤ) ≡ -(j : ℤ) [ZMOD r])) := by
   sorry
 
-/-- THE CENTRE FIXES THE HALF GAP: for primes 3 < p < q = p + 2h with centre m = p + h, the seat of the
+/-- THE CENTRE FIXES THE HALF GAP: for primes p > 3 and q = p + 2h (any two such primes, consecutive or not;
+h = 0 allowed) with centre m = p + h, the seat of the
 centre on the 2- and 3-mirrors fixes the seat of the half gap. -/
 theorem centre_fixes_half_gap (p q h m : ℕ) (hp : p.Prime) (hq : q.Prime) (h3 : 3 < p)
     (hh : q = p + 2 * h) (hm : m = p + h) :
@@ -116,7 +118,8 @@ theorem centre_fixes_half_gap (p q h m : ℕ) (hp : p.Prime) (hq : q.Prime) (h3 
     (m % 2 = 1 ∧ m % 3 ≠ 0 → h % 6 = 0) := by
   sorry
 
-/-- THE HOP AND THE HAND-OFF ARE ONE: for primes 3 < p < q = p + 2h, the half gap is h = 3w + 2s with
+/-- THE HOP AND THE HAND-OFF ARE ONE: for primes 3 < p < q = p + 2h (any two such primes, consecutive or
+not), the half gap is h = 3w + 2s with
 s in {-1, 0, 1}; w is even exactly when the centre is odd, and s = 0 exactly when the centre is off the
 3-mirror. -/
 theorem hop_and_hand_off (p q h : ℕ) (hp : p.Prime) (hq : q.Prime) (h3 : 3 < p) (hpq : p < q)

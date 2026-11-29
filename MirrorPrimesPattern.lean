@@ -20,6 +20,8 @@ public import MirrorPrimesPattern.WallWalkSix
 public import MirrorPrimesPattern.MidpointSeat
 public import MirrorPrimesPattern.LongHand
 public import MirrorPrimesPattern.SeamHands
+public import MirrorPrimesPattern.PairLaw
+public import MirrorPrimesPattern.SignedHands
 public import MirrorPrimesPattern.Upgrades
 public import MirrorPrimesPattern.PySRFinds
 public import MirrorPrimesPattern.WallFormula

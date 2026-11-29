@@ -1,16 +1,16 @@
 Building Challenge
-⚠ [18178/18180] Replayed Challenge
+⚠ [18178/18180] Built Challenge (10s)
 warning: Challenge.lean:69:8: declaration uses `sorry`
 warning: Challenge.lean:74:8: declaration uses `sorry`
-warning: Challenge.lean:80:8: declaration uses `sorry`
-warning: Challenge.lean:87:8: declaration uses `sorry`
-warning: Challenge.lean:95:8: declaration uses `sorry`
-warning: Challenge.lean:102:8: declaration uses `sorry`
-warning: Challenge.lean:111:8: declaration uses `sorry`
-warning: Challenge.lean:122:8: declaration uses `sorry`
-warning: Challenge.lean:130:8: declaration uses `sorry`
-warning: Challenge.lean:137:8: declaration uses `sorry`
-warning: Challenge.lean:142:8: declaration uses `sorry`
+warning: Challenge.lean:81:8: declaration uses `sorry`
+warning: Challenge.lean:88:8: declaration uses `sorry`
+warning: Challenge.lean:96:8: declaration uses `sorry`
+warning: Challenge.lean:103:8: declaration uses `sorry`
+warning: Challenge.lean:113:8: declaration uses `sorry`
+warning: Challenge.lean:125:8: declaration uses `sorry`
+warning: Challenge.lean:133:8: declaration uses `sorry`
+warning: Challenge.lean:140:8: declaration uses `sorry`
+warning: Challenge.lean:145:8: declaration uses `sorry`
 Build completed successfully (18180 jobs).
 Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, step_law, hand_law, longhand_hand_off, longhand_next_prime, longhand_prime, midpoint_seats_next_prime, centre_fixes_half_gap, hop_and_hand_off, wall_law, walk_names_the_primes, walk_count, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
 Building Solution
@@ -57,6 +57,7 @@ warning: MirrorPrimesPattern/UnifiedCode.lean:289:17: `if_neg` has been deprecat
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [18206/18212] Built MirrorPrimesPattern.LongHand (2.1s)
 ⚠ [18208/18212] Replayed MirrorPrimesPattern.SeamHands
 warning: MirrorPrimesPattern/SeamHands.lean:147:68: `if_false` has been deprecated: Use `ite_false` instead
 
@@ -100,18 +101,18 @@ Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
 info: MirrorPrimesPattern/SeamHands.lean:234:0: 'SeamHands.hand_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: MirrorPrimesPattern/SeamHands.lean:235:0: 'SeamHands.step_law' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [18210/18212] Replayed Solution
-info: Solution.lean:94:0: 'step_law' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:95:0: 'hand_law' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:96:0: 'longhand_hand_off' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:97:0: 'longhand_next_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:98:0: 'longhand_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:99:0: 'midpoint_seats_next_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:100:0: 'centre_fixes_half_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:101:0: 'hop_and_hand_off' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:102:0: 'wall_law' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:103:0: 'walk_names_the_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:104:0: 'walk_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18210/18212] Built Solution (2.0s)
+info: Solution.lean:97:0: 'step_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:98:0: 'hand_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:99:0: 'longhand_hand_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:100:0: 'longhand_next_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:101:0: 'longhand_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:102:0: 'midpoint_seats_next_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:103:0: 'centre_fixes_half_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:104:0: 'hop_and_hand_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:105:0: 'wall_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:106:0: 'walk_names_the_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:107:0: 'walk_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (18212 jobs).
 Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, step_law, hand_law, longhand_hand_off, longhand_next_prime, longhand_prime, midpoint_seats_next_prime, centre_fixes_half_gap, hop_and_hand_off, wall_law, walk_names_the_primes, walk_count, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Solution
 Running nanoda kernel on solution
