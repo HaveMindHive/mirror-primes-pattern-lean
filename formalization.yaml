@@ -1,0 +1,126 @@
+version: "v0.4"
+
+project:
+  name: "Mirror Numbers"
+  description: >-
+    A Lean 4 / Mathlib formalization of the wall walk, a primality criterion written in the
+    6k + 1 / 6k - 1 coordinates ("walls") of the integers, together with two explicit formulas
+    for the primes. (1) wall_walk: a seat n = 6k + f with f = +1 or -1 and n >= 5 is prime exactly
+    when no prime block r = 6kr + fr (r >= 5, r^2 <= n) satisfies r | k - f*fr*kr; this congruence on
+    the wall index k is the exact condition for the block r to land on the seat n. (2) wall_formula:
+    the same criterion with blocks running over every 6j + g (j >= 1, g = +1 or -1) with
+    (6j + g)^2 <= n, prime or not, giving one closed formula for primality in wall coordinates.
+    (3) nth_prime_formula: the n-th prime (p_0 = 2) satisfies p_n + 1 = #{a <= 2^(n+1) : at most n
+    primes are below a}. The supporting library (MirrorNumbersAll) also formalizes further results
+    of the author's mirror-numbers programme (unit counting, two-mirror strands, hand-off laws).
+  authors:
+    - "Turaq Rayn-McLean"
+  responsible_maintainers:
+    - "Turaq Rayn-McLean"
+  license: "MIT"
+
+sources:
+  - title: "The wall walk and its two prime formulas (wall_walk, wall_formula, nth_prime_formula)"
+    authors:
+      - "Turaq Rayn-McLean"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      The author's own results, first presented with proofs in this formalization.
+    author_endorsement: "participated"
+  - title: "1 x 1 = 2 and 0/0 = 1: A Counting System in Which No Unit Is Lost, with a Fold Notation for Numbers"
+    authors:
+      - "Turaq Rayn-McLean"
+    id: "https://doi.org/10.5281/zenodo.24515599"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The author's preprint series (Zenodo concept DOI; latest version v5.9, 11-27-2026). From v5.4 on it
+      states the wall walk and the wall formula and points to these Lean proofs; this project is their
+      machine-checked form. It also sets out the unit-counting system behind parts of the library.
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A41", "11Y11"]
+
+status:
+  scope: >-
+    The three compared theorems in Challenge.lean are fully proved in Solution.lean from the
+    MirrorNumbersAll library (24 modules, about 6000 lines), with no sorry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "wall_walk"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "wall_formula"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "nth_prime_formula"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: "The author chose the results, the wall coordinates and the statements, and directed the work."
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: Claude agents wrote and repaired Lean proofs under the author's direction,
+        checked by lake build and leanprover/comparator (Lean kernel and nanoda).
+  notes: >-
+    AI-assisted with Claude plus manual work by the author. Exact model versions, cost and wall
+    time were not recorded.
+
+fidelity:
+  divergences: >-
+    Statements use integer wall coordinates (k, f) with an explicit link (n : Int) = 6k + f rather
+    than natural-number residues; the hypothesis n >= 5 excludes the seats 1 (not prime) and the
+    primes 2 and 3, which lie on the 2- and 3-mirrors and not on a wall. Only the standard axioms
+    propext, Classical.choice and Quot.sound are used.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Machine-checked with leanprover/comparator (statement equality, permitted axioms, Lean kernel and
+    nanoda replay). No independent human review before submission. Novelty relative to the
+    literature has not been established by a formal literature search.
+
+alignment:
+  statements:
+    - source: "Wall walk"
+      lean: "wall_walk"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: write a number n >= 5 that is one more or one less than a multiple of 6 as
+        n = 6k + f. Walk the blocks r = 6kr + fr that are prime, at least 5, and at most the square
+        root of n. n is prime exactly when no block lands on it, and block r lands on n exactly
+        when r divides k - f*fr*kr.
+    - source: "Wall formula"
+      lean: "wall_formula"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: the same test with every block 6j + g (j >= 1, g = +1 or -1, square at most
+        n), prime or not; n is prime exactly when none of them divides k - f*g*j.
+    - source: "Formula for the n-th prime"
+      lean: "nth_prime_formula"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: counting the numbers a from 0 to 2^(n+1) that have at most n primes below
+        them gives exactly one more than the n-th prime (counting 2 as the 0-th prime).
