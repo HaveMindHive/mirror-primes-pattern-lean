@@ -1,20 +1,24 @@
 version: "v0.5"
 
 project:
-  name: "Mirror Numbers"
+  name: "The Mirror Primes Pattern"
   description: >-
-    A Lean 4 / Mathlib formalization of the wall walk, Turaq Rayn-McLean's method for naming the primes.
-    A seat is a wing of a wall of 6, n = 6k + f with facing f = +1 or -1; a block is a prime the walk has
-    already named. (1) wall_law: a prime block r = 6kr + fr closes the seat 6k + f exactly when
-    k = f fr kr (mod r), so each block reads the walls it closes from its own wall index. (2) wall_walk:
-    a seat n >= 5 is prime exactly when no prime block r >= 5 with r * r <= n closes it by the wall law.
-    (3) walk_names_the_primes: the walk is defined as a process (walk : Nat -> List Nat) run from 2 and 3
-    alone: it steps through the seats, reads only the walls, the facings, the blocks it has already named
-    and the wall law, and lays each seat it names as a block for the seats further out. Its output up to N
-    is proved to be exactly the primes from 5 to N, in order. (4) walk_count: for N >= 3, the seats the walk
-    names up to N plus the two mirrors 2 and 3 are Nat.primeCounting N. The supporting library
-    (MirrorNumbersAll) also formalizes further results of the author's mirror-numbers programme (unit
-    counting, two-mirror strands, hand-off laws).
+    A Lean 4 / Mathlib formalization of Turaq Rayn-McLean's laws between consecutive primes and the walk
+    that names the primes. For primes 3 < p < q = p + 2h, with centre p + h and half gap h:
+    (1) hand_off_primes: the split hands the 2-mirror to exactly one of the centre and the half gap, and the
+    3-mirror to exactly one of them. (2) hand_off_every_block: for every prime block r other than p and q,
+    the centre sits on neither mirror seat of the half gap (it is neither h nor -h modulo r); the 2- and
+    3-hand-offs are its first two cases. (3) centre_fixes_half_gap: the centre's seat on the 2- and
+    3-mirrors fixes the half gap's seat. (4) hop_and_hand_off: the half gap is h = 3w + 2s with s in
+    {-1, 0, 1}; w is even exactly when the centre is odd, and s = 0 exactly when the centre is off the
+    3-mirror. (5) wall_law: a prime block r = 6kr + fr closes the seat 6k + f exactly when
+    k = f fr kr (mod r), so each block reads the seats it closes from its own index. (6)
+    walk_names_the_primes: the walk is defined as a process (walk : Nat -> List Nat) run from 2 and 3
+    alone; it reads only the seats, the blocks it has already named and the wall law, and lays each seat it
+    names as a block. Its output up to N is proved to be exactly the primes from 5 to N, in order.
+    (7) walk_count: for N >= 3, the seats the walk names up to N plus 2 and 3 are Nat.primeCounting N.
+    The supporting library (MirrorNumbersAll) also formalizes further results of the author's programme
+    (unit counting, two-mirror strands).
   authors:
     - "Turaq Rayn-McLean"
   responsible_maintainers:
@@ -22,7 +26,7 @@ project:
   license: "MIT"
 
 sources:
-  - title: "The wall walk (wall_law, wall_walk, walk_names_the_primes, walk_count)"
+  - title: "The Mirror Primes Pattern: the hand-off, the hop and the walk (hand_off_primes, hand_off_every_block, centre_fixes_half_gap, hop_and_hand_off, wall_law, walk_names_the_primes, walk_count)"
     authors:
       - "Turaq Rayn-McLean"
     type: "original-proof"
@@ -50,18 +54,33 @@ classification:
 
 status:
   scope: >-
-    The four compared theorems in Challenge.lean (with the walk's definitions onWing, wallOf, lands and walk stated in full there) are fully proved in Solution.lean from the
+    The seven compared theorems in Challenge.lean (with the walk's definitions onWing, wallOf, lands and walk stated in full there) are fully proved in Solution.lean from the
     MirrorNumbersAll library (25 modules, about 6300 lines), with no sorry.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "wall_law"
+    - declaration: "hand_off_primes"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "wall_walk"
+    - declaration: "hand_off_every_block"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "centre_fixes_half_gap"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "hop_and_hand_off"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "wall_law"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -93,10 +112,10 @@ automation:
 
 fidelity:
   divergences: >-
-    The wall law and wall walk use integer wall coordinates (k, f) with an explicit link (n : Int) = 6k + f.
-    In the walk's definition a seat's wall and facing are read as (n / 6, +1) when n = 1 (mod 6) and
-    (n / 6 + 1, -1) when n = 5 (mod 6). The walk's list starts at 5; the mirrors 2 and 3 are counted in
-    walk_count as 2. Only the standard axioms propext, Classical.choice and Quot.sound are used.
+    Statements about consecutive primes take the half gap h through q = p + 2h. The wall law uses integer
+    coordinates (k, f) with (r : Int) = 6kr + fr. In the walk's definition a seat's index and facing are
+    read as (n / 6, +1) when n = 1 (mod 6) and (n / 6 + 1, -1) when n = 5 (mod 6); the walk's list starts at
+    5 and walk_count adds 2 and 3. Only the standard axioms propext, Classical.choice and Quot.sound are used.
 
 review:
   status: "self-assessed"
@@ -108,32 +127,56 @@ review:
 
 alignment:
   statements:
+    - source: "The hand-off"
+      lean: "hand_off_primes"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: For primes 3 < p < q = p + 2h: the centre p + h is even exactly when the
+        half gap h is odd, and exactly one of the centre and the half gap is a multiple of 3.
+    - source: "One hand-off for every block"
+      lean: "hand_off_every_block"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: For primes p < q = p + 2h and any prime r other than p and q, the centre p +
+        h is neither h nor -h modulo r.
+    - source: "The centre fixes the half gap"
+      lean: "centre_fixes_half_gap"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: For primes 3 < p < q = p + 2h, the centre's residues mod 2 and mod 3
+        determine the half gap's: centre 0 mod 6 gives h odd and off 3; centre odd and on 3 gives h
+        even and off 3; centre even and off 3 gives h odd and on 3; centre odd and off 3 gives h a
+        multiple of 6.
+    - source: "The hop and the hand-off"
+      lean: "hop_and_hand_off"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: For primes 3 < p < q = p + 2h, h = 3w + 2s with s in {-1, 0, 1}; w is even
+        exactly when the centre is odd, and s = 0 exactly when the centre is not a multiple of 3.
     - source: "Wall law"
       lean: "wall_law"
       module: "Challenge"
       status: "proved"
       note: >-
-        Plain language: a prime block r = 6kr + fr (r >= 5) closes the seat 6k + f exactly when
-        k = f fr kr (mod r). Each block reads the walls it closes from its own wall index.
-    - source: "Wall walk"
-      lean: "wall_walk"
-      module: "Challenge"
-      status: "proved"
-      note: >-
-        Plain language: write a seat n >= 5 as n = 6k + f with f = +1 or -1. n is prime exactly when no
-        prime block r >= 5 with r * r <= n closes it by the wall law.
+        Plain language: A prime block r = 6kr + fr (r >= 5, fr = +1 or -1) closes the seat 6k + f
+        exactly when k = f fr kr (mod r).
     - source: "The walk names the primes"
       lean: "walk_names_the_primes"
       module: "Challenge"
       status: "proved"
       note: >-
-        Plain language: run the walk from 2 and 3 alone. At each seat it reads the blocks it has already
-        named (r * r <= n); if none closes the seat by the wall law, it names the seat and lays it as a
-        block. Up to any N, the seats it names are exactly the primes from 5 to N, in order.
+        Plain language: Run the walk from 2 and 3 alone. At each seat it reads the blocks it has
+        already named (r * r <= n); if none closes the seat by the wall law, it names the seat and
+        lays it as a block. Up to any N, the seats it names are exactly the primes from 5 to N, in
+        order.
     - source: "The walk's count"
       lean: "walk_count"
       module: "Challenge"
       status: "proved"
       note: >-
-        Plain language: for N >= 3, the number of primes up to N is the number of seats the walk names up
-        to N, plus 2 for the mirrors 2 and 3.
+        Plain language: For N >= 3, the number of primes up to N is the number of seats the walk
+        names up to N, plus 2 for the primes 2 and 3.

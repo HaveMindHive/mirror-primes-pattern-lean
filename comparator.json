@@ -1,8 +1,20 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["wall_law", "wall_walk", "walk_names_the_primes", "walk_count"],
+  "theorem_names": [
+    "hand_off_primes",
+    "hand_off_every_block",
+    "centre_fixes_half_gap",
+    "hop_and_hand_off",
+    "wall_law",
+    "walk_names_the_primes",
+    "walk_count"
+  ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": true
 }
