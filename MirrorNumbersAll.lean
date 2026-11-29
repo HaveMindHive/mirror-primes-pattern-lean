@@ -17,6 +17,7 @@ public import MirrorNumbersAll.PrimeHandOff
 public import MirrorNumbersAll.Gems
 public import MirrorNumbersAll.WallWalk
 public import MirrorNumbersAll.WallWalkSix
+public import MirrorNumbersAll.MidpointSeat
 public import MirrorNumbersAll.Upgrades
 public import MirrorNumbersAll.PySRFinds
 public import MirrorNumbersAll.WallFormula

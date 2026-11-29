@@ -7,6 +7,7 @@ public import Mathlib
 public import MirrorNumbersAll.PrimeHandOff
 public import MirrorNumbersAll.FableImprovements
 public import MirrorNumbersAll.WallWalkSix
+public import MirrorNumbersAll.MidpointSeat
 
 @[expose] public section
 
@@ -16,12 +17,15 @@ theorem hand_off_primes (p q h : ℕ) (hp : p.Prime) (hq : q.Prime) (h3 : 3 < p)
     (((p + h) % 2 = 0) ↔ ¬ (h % 2 = 0)) ∧ (((p + h) % 3 = 0) ↔ ¬ (h % 3 = 0)) :=
   PrimeHandOff.hand_off_primes p q h hp hq h3 hh
 
-/-- ONE HAND-OFF FOR EVERY BLOCK: for primes p < q = p + 2h with centre p + h, and any prime block r other
-than p and q, the centre sits on neither mirror seat of the half gap: it is neither h nor -h modulo r. -/
-theorem hand_off_every_block (p q h r : ℕ) (hp : p.Prime) (hq : q.Prime) (hh : q = p + 2 * h)
-    (hr : r.Prime) (hrp : r ≠ p) (hrq : r ≠ q) :
-    ¬ (((p + h : ℕ) : ℤ) ≡ h [ZMOD r]) ∧ ¬ (((p + h : ℕ) : ℤ) ≡ -(h : ℤ) [ZMOD r]) :=
-  FableImprovements.hand_off_every_block p q h r hp hq hh hr hrp hrq
+/-- SEATING AT THE MIDPOINT: from a prime p > 3, q = p + 2h is the next prime exactly when no prime
+block r with r * r <= q sits the centre p + h on the mirror seat -h, and for every 0 < j < h some prime
+block r with r * r <= p + 2j sits the centre p + j on the mirror seat -j. -/
+theorem midpoint_seats_next_prime (p h : ℕ) (hp : p.Prime) (h3 : 3 < p) (hh : 0 < h) :
+    ((p + 2 * h).Prime ∧ ∀ n, p < n → n < p + 2 * h → ¬ n.Prime) ↔
+      ((∀ r : ℕ, r.Prime → r * r ≤ p + 2 * h → ¬ (((p + h : ℕ) : ℤ) ≡ -(h : ℤ) [ZMOD r])) ∧
+        ∀ j, 0 < j → j < h → ∃ r : ℕ, r.Prime ∧ r * r ≤ p + 2 * j ∧
+          (((p + j : ℕ) : ℤ) ≡ -(j : ℤ) [ZMOD r])) :=
+  MidpointSeat.midpoint_seats_next_prime p h hp h3 hh
 
 /-- THE CENTRE FIXES THE HALF GAP: for primes 3 < p < q = p + 2h with centre m = p + h, the seat of the
 centre on the 2- and 3-mirrors fixes the seat of the half gap. -/
@@ -60,7 +64,7 @@ theorem walk_count (N : ℕ) (hN : 3 ≤ N) : (walk N).length + 2 = Nat.primeCou
   WallWalkSix.walk_count N hN
 
 #print axioms hand_off_primes
-#print axioms hand_off_every_block
+#print axioms midpoint_seats_next_prime
 #print axioms centre_fixes_half_gap
 #print axioms hop_and_hand_off
 #print axioms wall_law

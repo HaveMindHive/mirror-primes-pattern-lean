@@ -1,20 +1,20 @@
 Building Challenge
-⚠ [18178/18180] Built Challenge (17s)
+⚠ [18178/18180] Built Challenge (18s)
 warning: Challenge.lean:32:8: declaration uses `sorry`
-warning: Challenge.lean:38:8: declaration uses `sorry`
-warning: Challenge.lean:45:8: declaration uses `sorry`
-warning: Challenge.lean:56:8: declaration uses `sorry`
-warning: Challenge.lean:64:8: declaration uses `sorry`
-warning: Challenge.lean:71:8: declaration uses `sorry`
-warning: Challenge.lean:76:8: declaration uses `sorry`
+warning: Challenge.lean:39:8: declaration uses `sorry`
+warning: Challenge.lean:48:8: declaration uses `sorry`
+warning: Challenge.lean:59:8: declaration uses `sorry`
+warning: Challenge.lean:67:8: declaration uses `sorry`
+warning: Challenge.lean:74:8: declaration uses `sorry`
+warning: Challenge.lean:79:8: declaration uses `sorry`
 Build completed successfully (18180 jobs).
-Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, hand_off_primes, hand_off_every_block, centre_fixes_half_gap, hop_and_hand_off, wall_law, walk_names_the_primes, walk_count, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, hand_off_primes, midpoint_seats_next_prime, centre_fixes_half_gap, hop_and_hand_off, wall_law, walk_names_the_primes, walk_count, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
 Building Solution
-⚠ [18180/18206] Replayed MirrorNumbersAll.TwoZero
+⚠ [18180/18208] Replayed MirrorNumbersAll.TwoZero
 warning: MirrorNumbersAll/TwoZero.lean:105:128: Unused tactic linter: `done` does not change the goal.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18190/18206] Replayed MirrorNumbersAll.UnifiedCode
+⚠ [18190/18208] Replayed MirrorNumbersAll.UnifiedCode
 warning: MirrorNumbersAll/UnifiedCode.lean:271:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
@@ -53,16 +53,17 @@ warning: MirrorNumbersAll/UnifiedCode.lean:289:17: `if_neg` has been deprecated:
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-ℹ [18204/18206] Built Solution (7.0s)
-info: Solution.lean:62:0: 'hand_off_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:63:0: 'hand_off_every_block' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:64:0: 'centre_fixes_half_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:65:0: 'hop_and_hand_off' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:66:0: 'wall_law' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:67:0: 'walk_names_the_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:68:0: 'walk_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (18206 jobs).
-Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, hand_off_primes, hand_off_every_block, centre_fixes_half_gap, hop_and_hand_off, wall_law, walk_names_the_primes, walk_count, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Solution
+✔ [18204/18208] Built MirrorNumbersAll.MidpointSeat (16s)
+ℹ [18206/18208] Built Solution (17s)
+info: Solution.lean:66:0: 'hand_off_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:67:0: 'midpoint_seats_next_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:68:0: 'centre_fixes_half_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:69:0: 'hop_and_hand_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:70:0: 'wall_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:71:0: 'walk_names_the_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:72:0: 'walk_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18208 jobs).
+Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, hand_off_primes, midpoint_seats_next_prime, centre_fixes_half_gap, hop_and_hand_off, wall_law, walk_names_the_primes, walk_count, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Solution
 Running nanoda kernel on solution
 nanoda kernel accepts the solution
 Running Lean default kernel on solution.
