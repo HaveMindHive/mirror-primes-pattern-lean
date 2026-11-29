@@ -3,18 +3,18 @@ version: "v0.5"
 project:
   name: "Mirror Numbers"
   description: >-
-    A Lean 4 / Mathlib formalization of the wall walk, a method for naming the primes on walls of thirty.
-    A seat is a wing of a wall, n = 30k + f with f in {1, 7, 11, 13, 17, 19, 23, 29}; a block is a prime
-    the walk has already named. (1) wall_law: block r = 30kr + fr, with fr gr = 1 (mod r), closes wing f of
-    wall k exactly when k = f gr kr (mod r), so every wall a block closes is named by one congruence on the
-    wall index. (2) wall_walk: a wing n >= 7 is prime exactly when no prime block r prime to 30 with
-    r * r <= n lands on it, k + f m = 0 (mod r), m the inverse of 30 modulo r. (3) walk_names_the_primes:
-    the walk is defined as a self-feeding process (walk : Nat -> List Nat) that starts with nothing and
-    reads only wings, the blocks it has already named and the wall law; no primality predicate appears in
-    its definition. Its output up to N is proved equal to the list of primes from 7 to N, in order.
-    (4) walk_count: for N >= 5, the walk's tally plus 3 (the primes 2, 3, 5) equals Nat.primeCounting N.
-    The supporting library (MirrorNumbersAll) also formalizes further results of the author's
-    mirror-numbers programme (unit counting, two-mirror strands, hand-off laws).
+    A Lean 4 / Mathlib formalization of the wall walk, Turaq Rayn-McLean's method for naming the primes.
+    A seat is a wing of a wall of 6, n = 6k + f with facing f = +1 or -1; a block is a prime the walk has
+    already named. (1) wall_law: a prime block r = 6kr + fr closes the seat 6k + f exactly when
+    k = f fr kr (mod r), so each block reads the walls it closes from its own wall index. (2) wall_walk:
+    a seat n >= 5 is prime exactly when no prime block r >= 5 with r * r <= n closes it by the wall law.
+    (3) walk_names_the_primes: the walk is defined as a process (walk : Nat -> List Nat) run from 2 and 3
+    alone: it steps through the seats, reads only the walls, the facings, the blocks it has already named
+    and the wall law, and lays each seat it names as a block for the seats further out. Its output up to N
+    is proved to be exactly the primes from 5 to N, in order. (4) walk_count: for N >= 3, the seats the walk
+    names up to N plus the two mirrors 2 and 3 are Nat.primeCounting N. The supporting library
+    (MirrorNumbersAll) also formalizes further results of the author's mirror-numbers programme (unit
+    counting, two-mirror strands, hand-off laws).
   authors:
     - "Turaq Rayn-McLean"
   responsible_maintainers:
@@ -22,7 +22,7 @@ project:
   license: "MIT"
 
 sources:
-  - title: "The wall walk on walls of thirty (wall_law, wall_walk, walk_names_the_primes, walk_count)"
+  - title: "The wall walk (wall_law, wall_walk, walk_names_the_primes, walk_count)"
     authors:
       - "Turaq Rayn-McLean"
     type: "original-proof"
@@ -38,7 +38,7 @@ sources:
     relationship: "background"
     note: >-
       The author's preprint series (Zenodo concept DOI; latest version v5.9, 11-27-2026). From v5.4 on it
-      states the wall walk and the wall formula and points to these Lean proofs; this project is their
+      states the wall walk and points to these Lean proofs; this project is their
       machine-checked form. It also sets out the unit-counting system behind parts of the library.
     author_endorsement: "participated"
 
@@ -50,7 +50,7 @@ classification:
 
 status:
   scope: >-
-    The four compared theorems in Challenge.lean (with the walk's definitions onWing, lands and walk stated in full there) are fully proved in Solution.lean from the
+    The four compared theorems in Challenge.lean (with the walk's definitions onWing, wallOf, lands and walk stated in full there) are fully proved in Solution.lean from the
     MirrorNumbersAll library (25 modules, about 6300 lines), with no sorry.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -59,7 +59,7 @@ status:
     - declaration: "wall_law"
       file: "Solution.lean"
       sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "wall_walk"
       file: "Solution.lean"
@@ -93,11 +93,10 @@ automation:
 
 fidelity:
   divergences: >-
-    The wall law and wall walk use integer wall coordinates (k, f) with an explicit link (n : Int) = 30k + f.
-    In the walk's definition a seat's wall and wing are read as k = n / 30 and f = n % 30, and the inverse
-    m of 30 modulo r is found by searching m < r. The walk starts at 7: 2, 3 and 5 divide 30 and are not
-    wings, and walk_count adds them back as 3. Only the standard axioms propext, Classical.choice and
-    Quot.sound are used.
+    The wall law and wall walk use integer wall coordinates (k, f) with an explicit link (n : Int) = 6k + f.
+    In the walk's definition a seat's wall and facing are read as (n / 6, +1) when n = 1 (mod 6) and
+    (n / 6 + 1, -1) when n = 5 (mod 6). The walk's list starts at 5; the mirrors 2 and 3 are counted in
+    walk_count as 2. Only the standard axioms propext, Classical.choice and Quot.sound are used.
 
 review:
   status: "self-assessed"
@@ -114,28 +113,27 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: >-
-        Plain language: a block r = 30kr + fr closes wing f of wall k exactly when k = f gr kr (mod r),
-        where gr undoes fr modulo r. One congruence names every wall the block closes.
+        Plain language: a prime block r = 6kr + fr (r >= 5) closes the seat 6k + f exactly when
+        k = f fr kr (mod r). Each block reads the walls it closes from its own wall index.
     - source: "Wall walk"
       lean: "wall_walk"
       module: "Challenge"
       status: "proved"
       note: >-
-        Plain language: write a wing n >= 7 as n = 30k + f. n is prime exactly when no prime block r
-        (prime to 30, r * r <= n) lands on it, where r lands on wall k, wing f exactly when
-        k + f m = 0 (mod r), m the inverse of 30 modulo r.
+        Plain language: write a seat n >= 5 as n = 6k + f with f = +1 or -1. n is prime exactly when no
+        prime block r >= 5 with r * r <= n closes it by the wall law.
     - source: "The walk names the primes"
       lean: "walk_names_the_primes"
       module: "Challenge"
       status: "proved"
       note: >-
-        Plain language: run the walk from nothing. At each n it seats n when n is a wing and no block it
-        has already seated, with r * r <= n, lands on n by the wall law. Up to any N, the seated numbers are
-        exactly the primes from 7 to N, in order. The definition contains no primality test.
+        Plain language: run the walk from 2 and 3 alone. At each seat it reads the blocks it has already
+        named (r * r <= n); if none closes the seat by the wall law, it names the seat and lays it as a
+        block. Up to any N, the seats it names are exactly the primes from 5 to N, in order.
     - source: "The walk's count"
       lean: "walk_count"
       module: "Challenge"
       status: "proved"
       note: >-
-        Plain language: for N >= 5 the number of primes up to N is the number of seats the walk names up
-        to N, plus 3 for the primes 2, 3 and 5.
+        Plain language: for N >= 3, the number of primes up to N is the number of seats the walk names up
+        to N, plus 2 for the mirrors 2 and 3.
