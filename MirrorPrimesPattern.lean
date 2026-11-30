@@ -29,6 +29,15 @@ public import MirrorPrimesPattern.FableImprovements
 public import MirrorPrimesPattern.ClaimsA
 public import MirrorPrimesPattern.ClaimsB
 public import MirrorPrimesPattern.DigitMirror
+public import MirrorPrimesPattern.Periodicity
+public import MirrorPrimesPattern.PeriodicityNesting
+public import MirrorPrimesPattern.PeriodicityGaps
+public import MirrorPrimesPattern.HandDigits
+public import MirrorPrimesPattern.SelfProvingSeat
+public import MirrorPrimesPattern.SplitLattice
+public import MirrorPrimesPattern.HandLine
+public import MirrorPrimesPattern.HandWave
+public import MirrorPrimesPattern.HandLadderMean
 
 @[expose] public section
 
