@@ -258,3 +258,44 @@ alignment:
       note: >-
         Plain language: For N >= 3, the number of primes up to N is the number of seats the walk
         names up to N, plus 2 for the primes 2 and 3.
+    - source: "Mirror clocks: the digit law"
+      lean: "MirrorClocks.mirror_digit_law"
+      module: "MirrorPrimesPattern.MirrorClocks"
+      status: "proved"
+      note: >-
+        Plain language: The mirror of x in base b is x with its digits read the other way round. In any
+        commutative ring, for any u with u * b = 1, the mirror times b equals b^n times the digits of x
+        read at u, n the digit count. The number reads its digits at b, the mirror reads them at 1/b.
+        mirror_reads_at_inverse gives the same for x > 0 without the shift: mirror(x) = b^(n-1) times
+        the digits of x read at u.
+    - source: "Mirror clocks: the first-layer shield"
+      lean: "MirrorClocks.clock_dvd_mirror_iff"
+      module: "MirrorPrimesPattern.MirrorClocks"
+      status: "proved"
+      note: >-
+        Plain language: When q divides b - 1 the mirror of x equals x mod q (mirror_clock_minus); when q
+        divides b + 1 the mirror equals (-1)^(n-1) x mod q (mirror_clock_plus). So on these clocks q
+        divides the mirror of x exactly when q divides x.
+    - source: "Mirror clocks: the shield of an offset"
+      lean: "MirrorClocks.offset_shield"
+      module: "MirrorPrimesPattern.MirrorClocks"
+      status: "proved"
+      note: >-
+        Plain language: Let q > 1 divide b - 1 or b + 1, p a prime above q, and c < p an offset that q
+        divides. Then q never divides the mirror of p - c.
+    - source: "Mirror clocks: opposite classes on the clock of 3"
+      lean: "MirrorClocks.opposite_classes_three"
+      module: "MirrorPrimesPattern.MirrorClocks"
+      status: "proved"
+      note: >-
+        Plain language: In any base where 3 divides b - 1 or b + 1 (base 10 included), for a prime p > 3
+        and offsets c1 = 1 and c2 = 2 mod 3 below p, the mirrors of p - c1 and p - c2 are never both
+        primes above 3. One of them is always a multiple of 3 (three_takes_one).
+    - source: "Mirror clocks: the two ends"
+      lean: "MirrorClocks.two_ends_clock"
+      module: "MirrorPrimesPattern.MirrorClocks"
+      status: "proved"
+      note: >-
+        Plain language: Write x = a + b y with a < b the bottom digit. The mirror of x is a b^m plus the
+        mirror of y, m the digit count of y (mirror_two_ends). So q divides the mirror of x exactly
+        when a w + mirror(y) = 0 mod q, with w = b^m mod q the weight of the top place.

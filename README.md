@@ -39,6 +39,14 @@ The method is one construction: the wall walk and the seam long hand with its ha
 - `half_hand` (`HandWave`): for odd N >= 3, 2 H(N) + c(N) + 1 + B(N) + B(N-1) = N, with c the clean splits and B the odd parts: each clean split costs exactly half a hand.
 - `oddParts_alt`, `cleanCount_double`, `ladder_step_rung`: the odd parts as an alternating sum of odd clean-split counts; doubling a seat adds one clean split; each rung of the ladder passes hands and clean splits on exactly.
 
+**Mirror clocks** (`MirrorClocks`)
+- The mirror of x in base b is x with its digits read the other way round. For a prime p and an offset c the mirror read is the mirror of p - c.
+- `mirror_digit_law`, `mirror_reads_at_inverse`: the number reads its digits at b, the mirror reads the same digits at 1/b. On a clock q that is mirror(x) = b^(n-1) times the digits read at b' with b b' = 1 mod q.
+- `mirror_clock_minus`, `mirror_clock_plus`, `clock_dvd_mirror_iff`: the first layer of clocks. When q divides b - 1 the mirror is x on the clock, when q divides b + 1 it is (-1)^(n-1) x. Either way q divides the mirror exactly when q divides x.
+- `offset_shield`: a clock q that divides the offset c never divides the mirror of p - c, for every prime p above q.
+- `opposite_classes_three`: on the clock of 3 (base 10 and every base with 3 dividing b - 1 or b + 1), offsets 1 and 2 mod 3 never give two mirrors that are both primes above 3. The overlap is exactly zero.
+- `mirror_two_ends`, `two_ends_clock`: the bottom digit a goes to the top place with weight w = b^m, so the clock reads the mirror of a + b y as a w + mirror(y).
+
 No `sorry`. Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
 
 ## Files and checking

@@ -38,6 +38,7 @@ public import MirrorPrimesPattern.SplitLattice
 public import MirrorPrimesPattern.HandLine
 public import MirrorPrimesPattern.HandWave
 public import MirrorPrimesPattern.HandLadderMean
+public import MirrorPrimesPattern.MirrorClocks
 
 @[expose] public section
 
