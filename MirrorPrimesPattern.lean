@@ -39,6 +39,8 @@ public import MirrorPrimesPattern.HandLine
 public import MirrorPrimesPattern.HandWave
 public import MirrorPrimesPattern.HandLadderMean
 public import MirrorPrimesPattern.MirrorClocks
+public import MirrorPrimesPattern.CombLayer
+public import MirrorPrimesPattern.GapLaw
 
 @[expose] public section
 
