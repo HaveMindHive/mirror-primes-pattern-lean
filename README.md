@@ -71,6 +71,23 @@ These laws come from the author's construction and are stated and proven for the
 
 **The split points and the hand line** (`SplitLattice`, `HandLine`, `HandWave`, `HandLadderMean`): `ladder_law`, `prime_iff_two_new_points` (N is prime exactly when S(N) - S(N - 1) = 2), `hand_line`, `half_hand`, `oddParts_alt`, `cleanCount_double`, `ladder_step_rung`, and the mean step on the first rung (`ladder_one_mean`).
 
+**The gap** (`GapLaw`): for a prime p >= 5 with next prime q = p + 2h, three readings each give the half gap h exactly.
+- **G3, the blocks** (`gap_law_blocks`): h is the least j >= 1 that no block in reach lands on. Block k (odd, k >= 3) lands its mirror on the half gap at -p(k + 1)/2 read at k. It is in reach of j when 3k <= p + 2j, so the reach grows by ratio with the seat.
+- **G1, the clean splits** (`gap_law_clean_splits`): h is the least j >= 1 with c(p + 2j) = 0, where c(N) = S(N) - S(N - 1) - 2 counts the split points.
+- **G2, the pair climb** (`gap_law_pair_climb`): with P(N) = H(N) + H(N - 1), the climb P(p + 2j) - P(p) never passes j, and h is the first j where it reaches j.
+
+**The comb layers** (`CombLayer`): for a drum set P of distinct primes (the pins), over one full turn of the drum:
+- `k_seat_layer`: the seats x with x + h open for every offset h in H number prod over q of (q - nu_q(H)), where nu_q(H) counts the distinct landings of H on pin q.
+- `pair_layer`: the seats n with n and n + g both open number prod over q of (q - w_q(g)), with w_q(g) = 1 when q divides g and 2 otherwise.
+- `gap_layer`: the gap reading of size g over one turn is an exact alternating stack of these layers.
+
+**Mirror clocks** (`MirrorClocks`): the mirror of x in base b is x with its digits read the other way round.
+- `mirror_digit_law`, `mirror_reads_at_inverse`: the number reads its digits at b, and the mirror reads the same digits at 1/b. Modulo any q where b has an inverse b', the mirror is b^(n-1) times the digits read at b'.
+- `mirror_clock_minus`, `mirror_clock_plus`, `clock_dvd_mirror_iff`: the first layer of clocks. When q divides b - 1 the mirror is x on the clock; when q divides b + 1 it is (-1)^(n-1) x. Either way q divides the mirror exactly when q divides x.
+- `offset_shield`: for a first-layer clock q of base b, a prime p > q, and an offset c < p that q divides, q never divides the mirror of p - c.
+- `opposite_classes_three`: on the clock of 3 (base 10, and every base with 3 dividing b - 1 or b + 1), offsets 1 and 2 mod 3 never give two mirrors that are both primes above 3.
+- `mirror_two_ends`, `two_ends_clock`: the bottom digit a goes to the top place with weight w = b^m, so the clock reads the mirror of a + b y as a w + mirror(y).
+
 **The wall law at any width** (`WallAnyWidth`): `wall_law_width`, `wall_law_inverse`, `walk_width`, `prime_count_walls`.
 
 ## Open, not yet in Lean
