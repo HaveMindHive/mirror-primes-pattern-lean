@@ -18,6 +18,7 @@ public import MirrorPrimesPattern.Gems
 public import MirrorPrimesPattern.WallWalk
 public import MirrorPrimesPattern.WallWalkSix
 public import MirrorPrimesPattern.MidpointSeat
+public import MirrorPrimesPattern.WalkSeating
 public import MirrorPrimesPattern.LongHand
 public import MirrorPrimesPattern.SeamHands
 public import MirrorPrimesPattern.PairLaw

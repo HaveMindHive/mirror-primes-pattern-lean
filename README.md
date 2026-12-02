@@ -23,11 +23,11 @@ Every prime makes its own ripples, and the method shows how the pattern is built
 
 The landing phase is the block's own signed wall index, so once a prime is named, every seat it will ever land on is known. The walk reads only its own blocks and this law. It names exactly the primes, in order (`walk_names_the_primes`, `walk_count`). The same law holds for walls of any width W, including walls of 30 and 210.
 
-**2. The next prime, read from the centre.** From a prime p > 3 and a half gap h > 0, q = p + 2h is the next prime exactly when:
-- no block r with r·r <= q sits the centre p + h on the mirror seat -h;
-- every odd seat between p and q has a block that sits its centre on its own mirror seat.
+**2. The next prime, read from the centre, with the walk's own blocks.** From a prime p > 3 and a half gap h > 0, q = p + 2h is the next prime exactly when:
+- no block the walk has laid that reaches q (r·r <= q) sits the centre p + h on the mirror seat -h;
+- for every odd seat p + 2j in between, some block the walk has laid that reaches it sits the centre p + j on the mirror seat -j.
 
-This is `midpoint_seats_next_prime`, read in the long hand as `longhand_next_prime`. The centre's own seat also fixes the shape of the half gap (`centre_fixes_half_gap`, `hop_and_hand_off`).
+This is `walk_seats_next_prime`. Every block it reads is laid before the walk reaches q: the walk up to √q is the opening stretch of the walk up to q - 1 (`laid_before_reached`). The centre's own seat also fixes the shape of the half gap (`centre_fixes_half_gap`, `hop_and_hand_off`).
 
 **3. The seam long hand and its hands.** N in k parts is written as part, seam, part, ... (2k - 1 terms). The leftover sits one member per seam. A split forces a hand when none of its forms is its own mirror. The hands obey exact laws, below, that tie every seat to its neighbours.
 
@@ -59,7 +59,7 @@ These laws come from the author's construction and are stated and proven for the
 
 ## Full list of proven results
 
-**The walk:** `wall_law`, `walk_names_the_primes`, `walk_count`, `midpoint_seats_next_prime`, `longhand_next_prime`, `longhand_prime`.
+**The walk** (`WallWalkSix`, `MidpointSeat`, `WalkSeating`): `wall_law`, `walk_names_the_primes`, `walk_count`, `walk_seats_next_prime`, `laid_before_reached`, `walk_prefix`, `midpoint_seats_next_prime`, `longhand_next_prime`, `longhand_prime`.
 
 **The long hand and its hands:** `hand_law`, `step_law`, `pair_law`, `hand_balance`, `neighbour_law`, `hand_transport`, `mirror_point`, `longhand_hand_off`, `centre_fixes_half_gap`, `hop_and_hand_off`.
 
