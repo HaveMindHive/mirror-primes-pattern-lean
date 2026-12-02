@@ -284,6 +284,93 @@ theorem hand_line : ∀ N : ℕ, N % 2 = 1 →
   have := abs_le.1 hhead; have := abs_le.1 hmain; have := abs_le.1 htail
   rw [abs_le]; constructor <;> linarith
 
+/-- THE SHARP HAND LINE: for odd N the wave E(N) = H(N) - N (1 - ln 2) / 2 never leaves √N + 3/2.
+Past the split the falling part counts and the smooth N / (2 (m + 1)) are two alternating totals of the
+same sign, each held between 0 and its first term, so they differ by at most the larger first term. -/
+theorem hand_line_sharp : ∀ N : ℕ, N % 2 = 1 →
+    |(handCount N : ℝ) - N * (1 - Real.log 2) / 2| ≤ Real.sqrt N + 3 / 2 := by
+  intro N hN
+  have hseat := SplitLattice.hands_add_oddParts N hN
+  have hseatR : (handCount N : ℝ) + ∑ m ∈ range (N + 1), (-1 : ℝ) ^ m * (partSeats N m : ℝ) =
+      ((N : ℝ) + 1) / 2 := by
+    rw [← oddParts_by_part]
+    have h2 : 2 * ((N + 1) / 2) = N + 1 := by omega
+    have : ((2 * ((N + 1) / 2) : ℕ) : ℝ) = (N : ℝ) + 1 := by exact_mod_cast h2
+    push_cast at this
+    have := congrArg (Nat.cast : ℕ → ℝ) hseat
+    rw [Nat.cast_add] at this
+    linarith
+  set M := Nat.sqrt N with hMdef
+  have hMN : M ≤ N + 1 := by have := Nat.sqrt_le_self N; omega
+  obtain ⟨T, hT⟩ : ∃ T, N + 1 = M + T := ⟨N + 1 - M, by omega⟩
+  set g : ℕ → ℝ := fun m => (partSeats N m : ℝ)
+  set h : ℕ → ℝ := fun m => (N : ℝ) / (2 * (m + 1))
+  have split : ∀ f : ℕ → ℝ, ∑ m ∈ range (N + 1), (-1 : ℝ) ^ m * f m =
+      ∑ m ∈ range M, (-1 : ℝ) ^ m * f m +
+        (-1 : ℝ) ^ M * ∑ i ∈ range T, (-1 : ℝ) ^ i * f (M + i) := by
+    intro f
+    rw [hT, sum_range_add, mul_sum]
+    congr 1; apply sum_congr rfl; intro i _; rw [pow_add]; ring
+  have hh_anti : Antitone h := by
+    intro a b hab
+    simp only [h]
+    apply div_le_div_of_nonneg_left (by positivity) (by positivity)
+    have : (a : ℝ) ≤ b := by exact_mod_cast hab
+    linarith
+  -- the two late totals
+  obtain ⟨g0, g1⟩ := alt_falling g (partSeats_antitone N) (fun m => by positivity) T M
+  obtain ⟨h0, h1⟩ := alt_falling h hh_anti (fun m => by simp only [h]; positivity) T M
+  have hgM : g M ≤ h M + 1 / 2 := by
+    have := partSeats_close N M; rw [abs_le] at this; simp only [g, h]; linarith
+  have htail : |(-1 : ℝ) ^ M * ∑ i ∈ range T, (-1 : ℝ) ^ i * g (M + i) -
+      (-1 : ℝ) ^ M * ∑ i ∈ range T, (-1 : ℝ) ^ i * h (M + i)| ≤ h M + 1 / 2 := by
+    rw [← mul_sub, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul, abs_le]
+    constructor <;> linarith
+  -- the first parts
+  have hhead : |∑ m ∈ range M, (-1 : ℝ) ^ m * g m - ∑ m ∈ range M, (-1 : ℝ) ^ m * h m| ≤ M / 2 := by
+    rw [← sum_sub_distrib]
+    refine (abs_sum_le_sum_abs _ _).trans ?_
+    have : ∀ m ∈ range M, |(-1 : ℝ) ^ m * g m - (-1 : ℝ) ^ m * h m| ≤ 1 / 2 := by
+      intro m _
+      rw [← mul_sub, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
+      exact partSeats_close N m
+    refine (sum_le_sum this).trans ?_
+    rw [sum_const, card_range, nsmul_eq_mul]; linarith
+  -- the smooth total is N / 2 times the alternating units, near N ln 2 / 2
+  have hsmooth : ∑ m ∈ range (N + 1), (-1 : ℝ) ^ m * h m = N / 2 * altUnits (N + 1) := by
+    rw [altUnits, mul_sum]; apply sum_congr rfl; intro m _; simp only [h]; field_simp
+  have hlog := altUnits_near_log_two (N + 1) (by omega)
+  have hmain : |(N : ℝ) / 2 * altUnits (N + 1) - N * Real.log 2 / 2| ≤ 1 / 2 := by
+    rw [show (N : ℝ) / 2 * altUnits (N + 1) - N * Real.log 2 / 2 =
+      N / 2 * (altUnits (N + 1) - Real.log 2) by ring, abs_mul, abs_of_nonneg (by positivity)]
+    calc (N : ℝ) / 2 * |altUnits (N + 1) - Real.log 2| ≤ N / 2 * (1 / ((N + 1 : ℕ) : ℝ)) := by
+          gcongr
+      _ ≤ 1 / 2 := by
+          push_cast
+          rw [mul_one_div, div_le_iff₀ (by positivity)]
+          nlinarith
+  -- √N against M = ⌊√N⌋
+  have hs1 : (M : ℝ) ≤ Real.sqrt N := Real.nat_sqrt_le_real_sqrt
+  have hs2 : Real.sqrt N < (M : ℝ) + 1 := Real.real_sqrt_lt_nat_sqrt_succ
+  have hsq : Real.sqrt N * Real.sqrt N = N := Real.mul_self_sqrt (by positivity)
+  have hsN : 0 ≤ Real.sqrt N := Real.sqrt_nonneg _
+  have hhM : h M ≤ Real.sqrt N / 2 := by
+    simp only [h]
+    rw [div_le_iff₀ (by positivity)]; nlinarith
+  have e : (handCount N : ℝ) - N * (1 - Real.log 2) / 2 =
+      1 / 2 - ((∑ m ∈ range M, (-1 : ℝ) ^ m * g m - ∑ m ∈ range M, (-1 : ℝ) ^ m * h m) +
+        ((-1 : ℝ) ^ M * ∑ i ∈ range T, (-1 : ℝ) ^ i * g (M + i) -
+          (-1 : ℝ) ^ M * ∑ i ∈ range T, (-1 : ℝ) ^ i * h (M + i)) +
+        ((N : ℝ) / 2 * altUnits (N + 1) - N * Real.log 2 / 2)) := by
+    have hg := split g; have hh := split h
+    rw [hsmooth] at hh
+    simp only [g] at hseatR hg ⊢
+    linarith
+  rw [e]
+  have := abs_le.1 hhead; have := abs_le.1 hmain; have := abs_le.1 htail
+  rw [abs_le]; constructor <;> linarith
+
 end HandLine
 
 #print axioms HandLine.hand_line
+#print axioms HandLine.hand_line_sharp

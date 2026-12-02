@@ -53,7 +53,7 @@ These laws come from the author's construction and are stated and proven for the
 - **Turned hand word** (`Periodicity`): the hands of P - N are the turned hands of N across the period.
 - **Nesting** (`PeriodicityNesting`): each new block lays r copies of the period, one strike per open seat. The strike phase is the wall law read at width P.
 - **Ladder law** (`ladder_law`): for odd N, H(N) = (N+1)/2 - (S(N) - 3 S(N/2) + 2 S(N/4)), where S(x) counts the split points (k, m) with k·m <= x.
-- **Hand line** (`hand_line`): for every odd N, |H(N) - N(1 - ln 2)/2| <= (3/2) sqrt(N) + 3/2.
+- **Hand line** (`hand_line_sharp`): for every odd N, |H(N) - N(1 - ln 2)/2| <= sqrt(N) + 3/2. Past the split, the falling part counts and the smooth N/(2(m + 1)) are two alternating totals of the same sign, so they differ by at most the larger first term. (`hand_line` is the earlier bound (3/2) sqrt(N) + 3/2.)
 - **Half hand** (`half_hand`): for odd N >= 3, 2 H(N) + c(N) + 1 + B(N) + B(N - 1) = N, where c counts the clean splits and B the odd parts. Measured from the midpoint (B(N) + B(N - 1))/2, each clean split costs exactly half a hand.
 - **Doubling a seat** (`cleanCount_double`): for odd n >= 3 and v >= 1, the seat 2^v n has exactly one more clean split than n.
 - **Hand-off** (`longhand_hand_off`): for any two primes p > 3 and q = p + 2h, the centre p + h splits clean into halves exactly when h does not, and into thirds exactly when h does not.
@@ -70,7 +70,7 @@ These laws come from the author's construction and are stated and proven for the
 
 **The seat read as its own block** (`SelfProvingSeat`): `seat_proves_itself`. Take F dividing N - 1 with N < F^2. For each prime q dividing F, suppose some base's ripple comes round at N - 1 but not at (N - 1)/q. Then N is prime. In the method, F is the part of N - 1 laid by the walk's blocks, and this is the walk's step past its laid reach.
 
-**The split points and the hand line** (`SplitLattice`, `HandLine`, `HandWave`, `HandLadderMean`): `ladder_law`, `prime_iff_two_new_points` (N is prime exactly when S(N) - S(N - 1) = 2), `hand_line`, `half_hand`, `oddParts_alt`, `cleanCount_double`, `ladder_step_rung`, and the mean step on the first rung (`ladder_one_mean`).
+**The split points and the hand line** (`SplitLattice`, `HandLine`, `HandWave`, `HandLadderMean`): `ladder_law`, `prime_iff_two_new_points` (N is prime exactly when S(N) - S(N - 1) = 2), `hand_line`, `hand_line_sharp`, `half_hand`, `oddParts_alt`, `cleanCount_double`, `ladder_step_rung`, and the mean step on the first rung (`ladder_one_mean`).
 
 **The gap** (`GapLaw`): for a prime p >= 5 with next prime q = p + 2h, three readings each give the half gap h exactly.
 - **G3, the blocks** (`gap_law_blocks`): h is the least j >= 1 that no block in reach lands on. Block k (odd, k >= 3) lands its mirror on the half gap at -p(k + 1)/2 read at k. It is in reach of j when 3k <= p + 2j, so the reach grows by ratio with the seat.
@@ -94,7 +94,7 @@ These laws come from the author's construction and are stated and proven for the
 ## Open, not yet in Lean
 
 - The mean step (ln 2 / 2)(2 - v) on rung v >= 2 of the ladder. It matches the numbers for v = 2 to 6.
-- A tighter hand line. Over odd N up to 10^8 the error never exceeds (1/2) sqrt(N), and the largest ratio, 0.4928, falls at N = 65.
+- The hand line at (1/2) sqrt(N). Over odd N up to 10^8 the error never exceeds (1/2) sqrt(N); the largest ratio, 0.4928, falls at N = 65. Proven: sqrt(N) + 3/2.
 - The gap law without its hypothesis.
 
 ## Checking it
