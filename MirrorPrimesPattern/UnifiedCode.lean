@@ -16,7 +16,7 @@ general exact statements about the code itself:
   `blocks2 n = [n/2, n%2, n/2]` is the unified code w,c,w; `blocks3` is the ternary (turn) build.
 * `levels_sum`    : every level holds exactly n units (both builds, every depth, every n).
 * `levels_reverse`: every level reads the same from either wing.
-* `levels_length` : every level is 3^d wide, so the zeros are 3^d - n: the zeros carry the scale.
+* `levels_length` : every level is 3^d wide: the zeros carry the scale.
 * `levels_inj`    : each number has its own string.
 * `levels_succ`, `levels_succ_step` : one level deeper is one order of the rewrite 0 -> 000, 1 -> 010
   once the string is in digits.
@@ -114,7 +114,7 @@ theorem levels_reverse (b : ℕ → List ℕ) (hb : ∀ n, (b n).reverse = b n) 
     simp only [ih]
     rw [hb]
 
-/-- Every level is 3^d wide: the zeros are 3^d - n. -/
+/-- Every level is 3^d wide. -/
 theorem levels_length (b : ℕ → List ℕ) (hb : ∀ n, (b n).length = 3) (d : ℕ) :
     ∀ n, (levels b d n).length = 3 ^ d := by
   induction d with
@@ -374,7 +374,7 @@ theorem mark_cube_digits (b : ℕ) (hb : 4 ≤ b) : Nat.digits b ((b + 1) ^ 3) =
   · intro l hl; simp at hl; omega
   · intro _; simp
 
-/-- 9 = 3^2 is 1,2,1 in base 2; 121 = 11^2 and 1331 = 11^3 in base 10. -/
+/-- 9 = 3^2 has base-2 digits 1,0,0,1; 121 = 11^2 and 1331 = 11^3 in base 10. -/
 theorem mark_nine : (2 + 1) ^ 2 = 9 ∧ Nat.digits 2 9 = [1, 0, 0, 1] ∧
     Nat.digits 10 121 = [1, 2, 1] ∧ Nat.digits 10 1331 = [1, 3, 3, 1] := by norm_num
 

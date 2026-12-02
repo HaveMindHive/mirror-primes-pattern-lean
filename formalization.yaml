@@ -13,7 +13,7 @@ project:
     example 10 in thirds = 3,4,3,0,3). Compared, leading with the laws of the hands:
     (A) step_law: for odd N >= 5, with H(N) the number of odd k (3 <= k < N) for which N in k parts forces a
     hand, H(N) - H(N - 2) = (clean splits of the even seat N - 1) - (clean splits of N), clean splits
-    counted over odd k with 3 <= k < n (at a prime seat N has no clean split, so H only climbs there). (B) hand_law: N in
+    counted over odd k with 3 <= k < n (at a prime seat N has no clean split, so H never falls there). (B) hand_law: N in
     k parts forces a hand exactly when k is odd and the leftover is odd. (1) longhand_hand_off: for any two primes p > 3, q = p + 2h, the centre p + h splits
     clean into halves exactly when the half gap h does not, and into thirds exactly when h does not.
     (2) longhand_next_prime: q = p + 2h is the next prime exactly when q has no clean split into r parts for

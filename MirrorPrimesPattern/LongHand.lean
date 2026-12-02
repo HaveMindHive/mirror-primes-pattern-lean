@@ -91,7 +91,7 @@ theorem longhand_prime (N : ℕ) (h2 : 2 ≤ N) :
     have hm0 : m ≠ 0 := by rintro rfl; rw [zero_dvd_iff] at hd; omega
     exact h m (by omega) hm hd
 
-/-- THE HAND-OFF IN LONG HAND: for primes 3 < p < q = p + 2h, the centre p + h splits clean into halves
+/-- THE HAND-OFF IN LONG HAND: for any two primes p > 3 and q = p + 2h (consecutive or not, h = 0 allowed), the centre p + h splits clean into halves
 exactly when the half gap h does not, and splits clean into thirds exactly when the half gap does not. -/
 theorem longhand_hand_off (p q h : ℕ) (hp : p.Prime) (hq : q.Prime) (h3 : 3 < p) (hh : q = p + 2 * h) :
     (CleanSplit (p + h) 2 ↔ ¬ CleanSplit h 2) ∧ (CleanSplit (p + h) 3 ↔ ¬ CleanSplit h 3) := by

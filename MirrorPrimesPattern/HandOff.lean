@@ -14,7 +14,7 @@ sits on exactly one of m, h; no mirror r passes through both m and h unless it p
 p and q themselves. The half gap's own seat on the 3-mirror is fixed by p's facing
 (h ≢ p mod 3), and the 4-side (p mod 4) is kept exactly when h is even.
 Everything here is about the seats, not about primality: it holds for any two odd numbers
-off the 3-mirror, which is why it is read from p alone before q is known.
+off the 3-mirror, prime or not.
 No sorry, no native_decide.
 -/
 

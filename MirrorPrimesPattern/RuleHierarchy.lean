@@ -8,9 +8,9 @@ public import Mathlib
 # Rule hierarchy (tUrUq's mirror method, 11-26-2026): the 5 and 7 inside the 2,3 structure
 
 Seat rules read the hop h from p: the r-strand closes the seat p + 2h exactly when h ≡ c_r · p (mod r),
-with c_5 = 2, c_7 = 3, c_11 = 5, c_13 = 6. The hand-off (2,3) names the first seat off 2 and 3 past p;
+with c_5 = 2, c_7 = 3, c_11 = 5, c_13 = 6. The hand-off (2,3) gives a seat off 2 and 3 past p;
 the 5 rule sits above it exactly from the classes p ≡ 1, 23 (mod 30), the 7 rule exactly from p ≡ 5, 31
-(mod 42). Pentagonal wings: the wing (y-1)/2 of a seat is 12 × (generalized pentagonal) exactly when y is
+(mod 42). Pentagonal wings: the wing (y-1)/2 of a seat is 12 × (generalized pentagonal) when y is
 the square of a 6k ± 1 number. The even-centre picture k, k+1, k lives on n ≡ 3 (mod 4) and recurses one
 level exactly on n ≡ 7 (mod 8). The per-11-block mirror of an odd number is even (a frame, not a seat rule).
 No sorry, no native_decide.
@@ -30,7 +30,7 @@ theorem eleven_class (p h : ℕ) : (p + 2 * h) % 11 = 0 ↔ h % 11 = (5 * p) % 1
 /-- The 13-strand: h ≡ 6p (mod 13). -/
 theorem thirteen_class (p h : ℕ) : (p + 2 * h) % 13 = 0 ↔ h % 13 = (6 * p) % 13 := by omega
 
-/-- The hand-off's first seat past an off-2,3 number p: p + 4 from the first seat 6k+1, p + 2 from 6k+5. -/
+/-- The hand-off's seat past an off-2,3 number p: p + 4 from the first seat 6k+1, p + 2 from 6k+5. -/
 def handOff (p : ℕ) : ℕ := if p % 6 = 1 then p + 4 else p + 2
 
 /-- The hand-off's seat is off 2 and 3. -/
@@ -81,7 +81,7 @@ theorem even_centre_iff (n : ℕ) (hn : n % 2 = 1) : ((n + 1) / 2) % 2 = 0 ↔ n
 theorem two_levels (n : ℕ) (hn : n % 2 = 1) :
     (n % 4 = 3 ∧ ((n - 1) / 2) % 4 = 3) ↔ n % 8 = 7 := by omega
 
-/-- A prime wing needs the even centre: if n ≡ 1 (mod 4) the wing (n-1)/2 is even. -/
+/-- Odd centre, even wing: if n ≡ 1 (mod 4) the wing (n-1)/2 is even. -/
 theorem odd_centre_even_wing (n : ℕ) (hn : n % 4 = 1) : ((n - 1) / 2) % 2 = 0 := by omega
 
 /-- The per-11-block mirror 11a + r ↦ 11a + 11 - r sends an odd number to an even one: a frame, not a seat rule. -/
