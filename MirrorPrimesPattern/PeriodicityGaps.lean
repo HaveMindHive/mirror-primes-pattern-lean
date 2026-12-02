@@ -15,6 +15,11 @@ open seat of the period reaching round to the first open seat of the next copy):
                             end of it; then the struck seat joins its two neighbouring gaps into one.
 * L10 `gap_law`           : gaps of size g at the new reach = (r - 2) (gaps of size g before) + (pairs of
                             neighbouring gaps before that add to g), when no old gap is a multiple of r.
+* L10 `gap_law_every_reach` : with no hypothesis: gaps of size g at the new reach = (r - 1) or (r - 2) times
+                            the gaps of size g before (r - 1 when r divides g) + the joined gaps of size g,
+                            a gap that is not a multiple of r joined to the far gap from its end (the first
+                            later open seat at a distance not a multiple of r). `joinCount_eq_pairCount`: when
+                            no old gap is a multiple of r this is `gap_law`.
 * L10 `gapList_length_next`, `gapList_count` : the cyclic gap list has (r - 1) times as many gaps; its count of
                             g is the number of open seats of the period with gap g.
 * L6  `wave_zero_mirror`, `wave_half_period`, `hand_half_period` : the wave turns over about every zero 2 m r;
@@ -265,6 +270,207 @@ theorem gap_law {R r : ℕ} (hr : IsNextBlock R r)
     · rw [ite_eq_right_of_eq_false _ _ (eq_false e), ite_eq_right_of_eq_false _ _ (eq_false e'), mul_zero, add_zero, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
       intro b _
       split_ifs <;> simp_all
+
+/-! ## L10 The gap law at every reach -/
+
+open Classical in
+/-- The far gap from seat x for block r: the distance to the first later open seat (at reach R) whose
+distance from x is not a multiple of r (0 if there is none). -/
+noncomputable def farGap (R r x : ℕ) : ℕ :=
+  if h : ∃ d, 0 < d ∧ OpenSeat R (x + d) ∧ ¬ r ∣ d then Nat.find h else 0
+
+/-- When r does not divide the period, a far open seat always exists. -/
+theorem exists_far_open (R r x : ℕ) (hP : ¬ r ∣ periodOf R) :
+    ∃ d, 0 < d ∧ OpenSeat R (x + d) ∧ ¬ r ∣ d := by
+  by_cases hd : r ∣ nextGap R x
+  · refine ⟨nextGap R x + 1 * periodOf R, by have := nextGap_pos R x; omega, ?_, ?_⟩
+    · rw [← add_assoc, open_periodic_mul]; exact nextGap_open R x
+    · intro h; exact hP (by rw [one_mul] at h; exact (Nat.dvd_add_right hd).1 h)
+  · exact ⟨nextGap R x, nextGap_pos R x, nextGap_open R x, hd⟩
+
+theorem farGap_spec (R r x : ℕ) (hP : ¬ r ∣ periodOf R) :
+    0 < farGap R r x ∧ OpenSeat R (x + farGap R r x) ∧ ¬ r ∣ farGap R r x := by
+  classical
+  have h := exists_far_open R r x hP
+  unfold farGap; rw [dif_pos h]; exact Nat.find_spec h
+
+theorem farGap_min (R r x : ℕ) (hP : ¬ r ∣ periodOf R) (e : ℕ) (he : 0 < e) (hlt : e < farGap R r x)
+    (ho : OpenSeat R (x + e)) : r ∣ e := by
+  classical
+  have h := exists_far_open R r x hP
+  unfold farGap at hlt; rw [dif_pos h] at hlt
+  by_contra hn
+  exact Nat.find_min h hlt ⟨he, ho, hn⟩
+
+/-- The far gap is fixed by its properties: positive, open at its end, not a multiple of r, and every
+nearer open seat at a multiple of r. -/
+theorem farGap_eq (R r x d : ℕ) (hP : ¬ r ∣ periodOf R) (hd : 0 < d) (ho : OpenSeat R (x + d))
+    (hn : ¬ r ∣ d) (hm : ∀ e, 0 < e → e < d → OpenSeat R (x + e) → r ∣ e) : farGap R r x = d := by
+  obtain ⟨f0, f1, f2⟩ := farGap_spec R r x hP
+  rcases lt_trichotomy (farGap R r x) d with h | h | h
+  · exact absurd (hm _ f0 h f1) f2
+  · exact h
+  · exact absurd (farGap_min R r x hP d hd h ho) hn
+
+theorem farGap_periodic (R r x k : ℕ) (hP : ¬ r ∣ periodOf R) :
+    farGap R r (x + k * periodOf R) = farGap R r x := by
+  obtain ⟨f0, f1, f2⟩ := farGap_spec R r x hP
+  apply farGap_eq R r _ _ hP f0
+  · rw [show x + k * periodOf R + farGap R r x = x + farGap R r x + k * periodOf R by ring,
+      open_periodic_mul]; exact f1
+  · exact f2
+  · intro e he hlt ho
+    rw [show x + k * periodOf R + e = x + e + k * periodOf R by ring, open_periodic_mul] at ho
+    exact farGap_min R r x hP e he hlt ho
+
+/-- STRIKE STEP AT EVERY REACH: when block r is laid, the gap from seat a stays g1 if r does not land on
+its end; if r lands there, the gap runs on to the first open seat whose distance from the struck seat is
+not a multiple of r (every open seat in between, at a multiple of r, is struck too). -/
+theorem nextGap_step_far {R r : ℕ} (hr : IsNextBlock R r) (a : ℕ) :
+    nextGap r a = if r ∣ a + nextGap R a then nextGap R a + farGap R r (a + nextGap R a)
+      else nextGap R a := by
+  set g1 := nextGap R a
+  have hP := next_not_dvd hr
+  obtain ⟨f0, f1, f2⟩ := farGap_spec R r (a + g1) hP
+  set F := farGap R r (a + g1)
+  have o1 : OpenSeat R (a + g1) := nextGap_open R a
+  have m1 := nextGap_min R a
+  have p1 := nextGap_pos R a
+  split_ifs with hd
+  · apply nextGap_eq _ _ _ (by omega)
+    · rw [open_next_iff hr, ← add_assoc]
+      exact ⟨f1, fun h => f2 ((Nat.dvd_add_right hd).1 h)⟩
+    · intro e he hlt
+      rw [open_next_iff hr]
+      rintro ⟨ho, hnd⟩
+      rcases lt_trichotomy e g1 with h | rfl | h
+      · exact m1 e he h ho
+      · exact hnd hd
+      · have ho' : OpenSeat R (a + g1 + (e - g1)) := by
+          rwa [show a + g1 + (e - g1) = a + e by omega]
+        have := farGap_min R r (a + g1) hP (e - g1) (by omega) (by omega) ho'
+        exact hnd (by rw [show a + e = a + g1 + (e - g1) by omega]; exact Nat.dvd_add hd this)
+  · apply nextGap_eq _ _ _ p1
+    · rw [open_next_iff hr]; exact ⟨o1, hd⟩
+    · intro e he hlt
+      rw [open_next_iff hr]
+      exact fun h => m1 e he hlt h.1
+
+/-- On one block r, the leftovers r does not land on number r - 1. -/
+theorem count_free (r : ℕ) (hr : 0 < r) : ((Finset.range r).filter (fun b => ¬ r ∣ b)).card = r - 1 := by
+  have key : (Finset.range r).filter (fun b => r ∣ b) = {0} := by
+    ext b
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]
+    constructor
+    · rintro ⟨hb, h⟩; exact Nat.eq_zero_of_dvd_of_lt h hb
+    · rintro rfl; exact ⟨hr, dvd_zero r⟩
+  have hsum := Finset.card_filter_add_card_filter_not (s := Finset.range r) (fun b => r ∣ b)
+  rw [key, Finset.card_singleton, Finset.card_range] at hsum; omega
+
+/-- The joined gaps at the new block: from each open seat whose gap is not a multiple of r, the gap
+together with the far gap from its end. -/
+noncomputable def joinCount (R r g : ℕ) : ℕ :=
+  ((Finset.range (periodOf R)).filter (fun a => OpenSeat R a ∧ ¬ r ∣ nextGap R a ∧
+    nextGap R a + farGap R r (a + nextGap R a) = g)).card
+
+/-- L10 THE GAP LAW AT EVERY REACH (no hypothesis): with r the next block after R, the gaps of size g at
+reach r number (r - 1) times the gaps of size g before when r divides g, (r - 2) times them otherwise,
+plus the joined gaps of size g. -/
+theorem gap_law_every_reach {R r : ℕ} (hr : IsNextBlock R r) (g : ℕ) :
+    gapCount r g = (if r ∣ g then r - 1 else r - 2) * gapCount R g + joinCount R r g := by
+  have hP := periodOf_pos R
+  have hPr := next_not_dvd hr
+  have hr0 : 0 < r := hr.1.pos
+  set c := if r ∣ g then r - 1 else r - 2 with hc
+  unfold gapCount joinCount
+  rw [periodOf_next hr, Finset.card_filter, sum_copies, Finset.sum_comm, Finset.card_filter,
+    Finset.card_filter, Finset.mul_sum, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro a _
+  set g1 := nextGap R a
+  set F := farGap R r (a + g1)
+  have pF := (farGap_spec R r (a + g1) hPr).1
+  by_cases ha : OpenSeat R a
+  swap
+  · simp only [ha, false_and, ite_false, mul_zero, add_zero]
+    apply Finset.sum_eq_zero
+    intro j _
+    rw [ite_eq_right_iff]
+    rw [open_next_iff hr, open_periodic_mul]; tauto
+  have hj : ∀ j, (OpenSeat r (a + j * periodOf R) ∧ nextGap r (a + j * periodOf R) = g) ↔
+      (fun b => ¬ r ∣ b ∧ (if r ∣ b + g1 then g1 + F else g1) = g) ((a + j * periodOf R) % r) := by
+    intro j
+    have e1 : nextGap R (a + j * periodOf R) = g1 := nextGap_periodic R a j
+    have e2 : farGap R r (a + j * periodOf R + g1) = F := by
+      rw [show a + j * periodOf R + g1 = a + g1 + j * periodOf R by ring, farGap_periodic _ _ _ _ hPr]
+    have hstep := nextGap_step_far hr (a + j * periodOf R)
+    rw [e1, e2] at hstep
+    have d1 : r ∣ (a + j * periodOf R) % r ↔ r ∣ a + j * periodOf R := Nat.dvd_mod_iff (dvd_refl r)
+    have d2 : r ∣ (a + j * periodOf R) % r + g1 ↔ r ∣ a + j * periodOf R + g1 := by
+      rw [Nat.dvd_iff_mod_eq_zero, Nat.dvd_iff_mod_eq_zero, Nat.mod_add_mod]
+    simp only [d1, d2, open_next_iff hr, open_periodic_mul, ha, true_and, hstep]
+  simp only [hj]
+  have hcs := copies_share r (periodOf R) a hr.1 hPr
+    (fun b => ¬ r ∣ b ∧ (if r ∣ b + g1 then g1 + F else g1) = g)
+  beta_reduce at hcs
+  rw [← Finset.card_filter, hcs]
+  simp only [ha, true_and]
+  by_cases hd : r ∣ g1
+  · -- a gap that is a multiple of r: never joined, kept in r - 1 copies
+    have hsame : ∀ b, (r ∣ b + g1 ↔ r ∣ b) := fun b => (Nat.dvd_add_left hd)
+    by_cases e : g1 = g
+    · have hcg : c = r - 1 := by rw [hc, if_pos (e ▸ hd)]
+      rw [if_pos e, if_neg (fun h => h.1 hd), hcg, mul_one, add_zero, ← count_free r hr0]
+      congr 1; apply Finset.filter_congr; intro b _
+      constructor
+      · rintro ⟨h1, -⟩; exact h1
+      · intro h1; exact ⟨h1, by rw [if_neg (fun h => h1 ((hsame b).1 h))]; exact e⟩
+    · rw [if_neg e, if_neg (fun h => h.1 hd), mul_zero, add_zero, Finset.card_eq_zero,
+        Finset.filter_eq_empty_iff]
+      intro b _ ⟨h1, h2⟩
+      rw [if_neg (fun h => h1 ((hsame b).1 h))] at h2; exact e h2
+  · by_cases e : g1 = g
+    · have e' : ¬ g1 + F = g := by omega
+      have hcg : c = r - 2 := by rw [hc, if_neg (e ▸ hd)]
+      rw [if_pos e, if_neg (fun h => e' h.2), hcg, mul_one, add_zero, ← count_two_free r g1 hr0 hd]
+      congr 1; apply Finset.filter_congr; intro b _
+      split_ifs <;> simp_all
+    · by_cases e' : g1 + F = g
+      · rw [if_neg e, if_pos ⟨hd, e'⟩, mul_zero, zero_add, ← count_one_join r g1 hr0 hd]
+        congr 1; apply Finset.filter_congr; intro b _
+        split_ifs <;> simp_all
+      · rw [if_neg e, if_neg (fun h => e' h.2), mul_zero, add_zero, Finset.card_eq_zero,
+          Finset.filter_eq_empty_iff]
+        intro b _
+        split_ifs <;> simp_all
+
+/-- When no old gap is a multiple of r, the far gap from the end of a gap is the next gap, so the joined
+gaps are the neighbouring pairs and the law at every reach is `gap_law`. -/
+theorem joinCount_eq_pairCount {R r : ℕ} (hr : IsNextBlock R r)
+    (hgaps : ∀ b < periodOf R, OpenSeat R b → ¬ r ∣ nextGap R b) (g : ℕ) :
+    joinCount R r g = pairCount R g := by
+  have hP := periodOf_pos R
+  have hPr := next_not_dvd hr
+  have hall : ∀ b, OpenSeat R b → ¬ r ∣ nextGap R b := by
+    intro b hb
+    rw [← nextGap_mod]
+    apply hgaps _ (Nat.mod_lt _ hP)
+    rwa [← open_periodic_mul R (b % periodOf R) (b / periodOf R), mul_comm, Nat.mod_add_div]
+  unfold joinCount pairCount
+  congr 1; apply Finset.filter_congr; intro a _
+  constructor
+  · rintro ⟨ha, -, h⟩
+    refine ⟨ha, ?_⟩
+    have hf : farGap R r (a + nextGap R a) = nextGap R (a + nextGap R a) :=
+      farGap_eq R r _ _ hPr (nextGap_pos _ _) (nextGap_open _ _) (hall _ (nextGap_open R a))
+        (fun e he hlt ho => absurd ho (nextGap_min _ _ e he hlt))
+    rw [← hf]; exact h
+  · rintro ⟨ha, h⟩
+    refine ⟨ha, hall a ha, ?_⟩
+    have hf : farGap R r (a + nextGap R a) = nextGap R (a + nextGap R a) :=
+      farGap_eq R r _ _ hPr (nextGap_pos _ _) (nextGap_open _ _) (hall _ (nextGap_open R a))
+        (fun e he hlt ho => absurd ho (nextGap_min _ _ e he hlt))
+    rw [hf]; exact h
 
 /-! ## L10 The gap list itself -/
 
@@ -556,3 +762,5 @@ end PeriodicityGaps
 #print axioms PeriodicityGaps.centre_zero_open
 #print axioms PeriodicityGaps.centre_zero_gap
 #print axioms PeriodicityGaps.prime_wing_account
+#print axioms PeriodicityGaps.gap_law_every_reach
+#print axioms PeriodicityGaps.joinCount_eq_pairCount

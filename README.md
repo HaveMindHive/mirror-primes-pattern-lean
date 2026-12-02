@@ -64,7 +64,7 @@ These laws come from the author's construction and are stated and proven for the
 
 **The long hand and its hands:** `hand_law`, `step_law`, `pair_law`, `hand_balance`, `neighbour_law`, `hand_transport`, `mirror_point`, `longhand_hand_off`, `centre_fixes_half_gap`, `hop_and_hand_off`.
 
-**The period** (`Periodicity`, `PeriodicityNesting`, `PeriodicityGaps`): the period and its two unlike centres, nesting, the equal share of every hand word, and the gap law. The gap law is proven under its stated hypothesis that no old gap is a multiple of the new block r. That hypothesis holds for every reach checked; proving it for every reach is open.
+**The period** (`Periodicity`, `PeriodicityNesting`, `PeriodicityGaps`): the period and its two unlike centres, nesting, the equal share of every hand word, and the gap law at every reach (`gap_law_every_reach`): with r the next block, the gaps of size g at reach r number (r - 1) times the gaps of size g before when r divides g and (r - 2) times them otherwise, plus the joined gaps of size g. A struck seat joins its gap to the far gap from its end: the distance to the first later open seat not at a multiple of r. When no old gap is a multiple of r the joined gaps are the neighbouring pairs and the law reads (r - 2)(gaps of size g) + (pairs adding to g) (`gap_law`, `joinCount_eq_pairCount`).
 
 **Hands from the digits** (`HandDigits`): `hand_in_part`, `hand_wing_even_row`, `halving_ladder_hands`, `doubling_ladder_digit`, `doubling_hands_period`, `doubling_hands_flip`, `base_hands_period`, `base_hands_flip`, `coprime_of_one_eq_neg_one`.
 
@@ -95,7 +95,6 @@ These laws come from the author's construction and are stated and proven for the
 
 - The mean step (ln 2 / 2)(2 - v) on rung v >= 2 of the ladder. It matches the numbers for v = 2 to 6.
 - The hand line at (1/2) sqrt(N). Over odd N up to 10^8 the error never exceeds (1/2) sqrt(N); the largest ratio, 0.4928, falls at N = 65. Proven: sqrt(N) + 3/2.
-- The gap law without its hypothesis.
 
 ## Checking it
 
