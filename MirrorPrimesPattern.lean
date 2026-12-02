@@ -42,6 +42,7 @@ public import MirrorPrimesPattern.HandLadderMean
 public import MirrorPrimesPattern.MirrorClocks
 public import MirrorPrimesPattern.CombLayer
 public import MirrorPrimesPattern.GapLaw
+public import MirrorPrimesPattern.RungMean
 
 @[expose] public section
 

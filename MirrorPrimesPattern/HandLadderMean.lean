@@ -12,7 +12,7 @@ public import MirrorPrimesPattern.HandLine
 The wave E(N) = H(N) - N (1 - ln 2) / 2 steps from seat N to seat N + 2. When N ends in exactly v binary
 ones, the even seat N + 1 is 2^v times an odd seat, and the step reads the clean splits of that odd seat
 (`HandWave.ladder_step_rung`). The rung mean is proven here on rung 1 (`ladder_one_mean`); the mean
-(ln 2 / 2)(2 - v) on rung v >= 2 matches the numbers for v = 2 .. 6 and is not yet proven.
+(ln 2 / 2)(2 - v) on every rung v >= 1 is `RungMean.rung_mean`.
 
 * `hand_step`         : at every odd seat N, H(N + 2) - H(N) = 1 + dO(N + 1) - dO(N + 2).
 * `oddCuts_pow_mul`   : the clean splits over odd k do not see the doubling: dO(2^v n) = dO(n).
