@@ -1,11 +1,11 @@
 module
 /-
 Solution.lean (UNTRUSTED): the statements of Challenge.lean, verbatim, each proved by the MirrorPrimesPattern
-library (PrimeHandOff, FableImprovements, WallWalkSix). The walk's definitions come from WallWalkSix.
+library (PrimeHandOff, WallAnyWidth, WallWalkSix). The walk's definitions come from WallWalkSix.
 -/
 public import Mathlib
 public import MirrorPrimesPattern.PrimeHandOff
-public import MirrorPrimesPattern.FableImprovements
+public import MirrorPrimesPattern.WallAnyWidth
 public import MirrorPrimesPattern.WallWalkSix
 public import MirrorPrimesPattern.MidpointSeat
 public import MirrorPrimesPattern.LongHand
@@ -75,7 +75,7 @@ theorem hop_and_hand_off (p q h : ℕ) (hp : p.Prime) (hq : q.Prime) (h3 : 3 < p
     (hh : q = p + 2 * h) :
     ∃ w s : ℤ, (s = -1 ∨ s = 0 ∨ s = 1) ∧ (h : ℤ) = 3 * w + 2 * s ∧
       (w % 2 = 0 ↔ (p + h) % 2 = 1) ∧ (s = 0 ↔ (p + h) % 3 ≠ 0) :=
-  FableImprovements.hop_and_hand_off p q h hp hq h3 hpq hh
+  WallAnyWidth.hop_and_hand_off p q h hp hq h3 hpq hh
 
 /-- THE WALL LAW: a prime block r = 6 kr + fr (r >= 5, fr = +-1) closes the seat 6k + f exactly when
 k = f fr kr (mod r): each block reads the seats it closes from its own wall index. -/

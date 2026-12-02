@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import MirrorPrimesPattern.Upgrades
-public import MirrorPrimesPattern.FableImprovements
+public import MirrorPrimesPattern.WallAnyWidth
 public import MirrorPrimesPattern.TwoZero
 
 @[expose] public section
@@ -328,7 +328,7 @@ theorem wall_walk_210 (k f : ℤ) (n : ℕ) (hn : (n : ℤ) = 210 * k + f) (hcop
     (h2 : 2 ≤ n) :
     n.Prime ↔ ∀ r : ℕ, r.Prime → Nat.Coprime r 210 → r * r ≤ n →
       ∀ m : ℤ, (r : ℤ) ∣ 210 * m - 1 → ¬ (r : ℤ) ∣ k + f * m := by
-  have := FableImprovements.wall_walk_width 210 k f n (by exact_mod_cast hn) hcop h2
+  have := WallAnyWidth.wall_walk_width 210 k f n (by exact_mod_cast hn) hcop h2
   exact_mod_cast this
 
 section CountWidth
@@ -336,7 +336,7 @@ open Classical
 
 /-- THE COUNT AT ANY WIDTH: the primes up to N are the primes dividing W plus the seats n <= N prime to W
 (n >= 2) that no prime block r prime to W with r * r <= n divides. At W = 6 this is
-`FableImprovements.prime_count_walls`' 2 + passes; at W = 30 the eight wings, at W = 210 the 48. -/
+`WallAnyWidth.prime_count_walls`' 2 + passes; at W = 30 the eight wings, at W = 210 the 48. -/
 theorem prime_count_width (W N : ℕ) :
     Nat.primeCounting N = ((Finset.range (N + 1)).filter (fun p => p.Prime ∧ p ∣ W)).card +
       ((Finset.range (N + 1)).filter (fun n => 2 ≤ n ∧ Nat.Coprime n W ∧
@@ -353,10 +353,10 @@ theorem prime_count_width (W N : ℕ) :
       by_cases hd : n ∣ W
       · exact Or.inl ⟨hp, hd⟩
       · have hc : Nat.Coprime n W := (Nat.Prime.coprime_iff_not_dvd hp).2 hd
-        exact Or.inr ⟨hp.two_le, hc, (FableImprovements.walk_width W n hc hp.two_le).1 hp⟩
+        exact Or.inr ⟨hp.two_le, hc, (WallAnyWidth.walk_width W n hc hp.two_le).1 hp⟩
     · rintro (⟨hp, -⟩ | ⟨h2, hc, ht⟩)
       · exact hp
-      · exact (FableImprovements.walk_width W n hc h2).2 ht
+      · exact (WallAnyWidth.walk_width W n hc h2).2 ht
   · rw [Finset.disjoint_filter]
     rintro n - ⟨hp, hd⟩ ⟨-, hc, -⟩
     exact (Nat.Prime.coprime_iff_not_dvd hp).1 hc hd

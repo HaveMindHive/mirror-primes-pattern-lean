@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import MirrorPrimesPattern.FableImprovements
+public import MirrorPrimesPattern.WallAnyWidth
 
 @[expose] public section
 
@@ -33,7 +33,7 @@ on the mirror seat -j of the half gap. -/
 theorem centre_seat (p j : ℕ) (h2 : 2 ≤ p + 2 * j) :
     (p + 2 * j).Prime ↔ ∀ r : ℕ, r.Prime → r * r ≤ p + 2 * j →
       ¬ (((p + j : ℕ) : ℤ) ≡ -(j : ℤ) [ZMOD r]) := by
-  rw [FableImprovements.walk_width 1 (p + 2 * j) (Nat.coprime_one_right _) h2]
+  rw [WallAnyWidth.walk_width 1 (p + 2 * j) (Nat.coprime_one_right _) h2]
   constructor
   · intro h r hr hrr hm
     exact h r hr (Nat.coprime_one_right r) hrr ((mirror_iff p j r).1 hm)

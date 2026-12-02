@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import MirrorPrimesPattern.Upgrades
 public import MirrorPrimesPattern.PrimeHandOff
-public import MirrorPrimesPattern.PySRFinds
+public import MirrorPrimesPattern.ExactLaws
 public import MirrorPrimesPattern.UnitCountingLaws
 
 @[expose] public section
@@ -781,9 +781,9 @@ theorem lvl_nineteen : lvl 1 19 = [9, 10, 9] ∧ lvl 2 19 = [4, 5, 4, 5, 5, 4, 5
 
 /-- Row 48: the ladders of 19 and 97. -/
 theorem ladder_examples :
-    PySRFinds.ladder 19 = [(9, 10), (4, 5), (2, 3)] ∧
-    PySRFinds.ladder 97 = [(48, 49), (24, 25), (12, 13), (6, 7), (3, 4), (1, 2)] := by
-  constructor <;> simp [PySRFinds.ladder, PySRFinds.ladderFrom]
+    ExactLaws.ladder 19 = [(9, 10), (4, 5), (2, 3)] ∧
+    ExactLaws.ladder 97 = [(48, 49), (24, 25), (12, 13), (6, 7), (3, 4), (1, 2)] := by
+  constructor <;> simp [ExactLaws.ladder, ExactLaws.ladderFrom]
 
 /-! ## Row 50: the unit count u, its values, u(19) = 44 -/
 
@@ -900,7 +900,7 @@ theorem even_line_product (i j : ℕ) : (2 * i) * (2 * j) = 2 * otimes i j ∧ o
     2 * otimes 1 1 = 2 * 2 := by
   unfold otimes; refine ⟨by ring, rfl, rfl⟩
 
-open PySRFinds in
+open ExactLaws in
 /-- Row 63: every 2p with p an odd prime is an even-line prime (2 mod 4, not 2). -/
 theorem two_p_even_world (p : ℕ) (hp : p.Prime) (h2 : p ≠ 2) : evenWorldPrime (2 * p) := by
   have ho := hp.odd_of_ne_two h2
@@ -911,7 +911,7 @@ theorem two_p_even_world (p : ℕ) (hp : p.Prime) (h2 : p ≠ 2) : evenWorldPrim
   subst hk
   constructor <;> omega
 
-open PySRFinds in
+open ExactLaws in
 /-- Row 63: the two readings first part at 18 = 2 x 9: every even-line prime below 18 is twice a
 prime, 18 is not. (Reading 2p with p = 2 gives 4, which is not an even-line prime.) -/
 theorem first_part_eighteen : evenWorldPrime 18 ∧ ¬ (18 / 2).Prime ∧
@@ -985,7 +985,7 @@ def markRf : ℕ → ℕ → List Char × ℕ
     (l.1 ++ ['|'] ++ List.replicate h ',' ++ c.1 ++ List.replicate h ',' ++ ['|'] ++ l.1, h)
 
 /-- Row 71: 27 takes 189 symbols as a reflection and 49 as a turn. -/
-theorem twentyseven_marks : (markRf 27 27).1.length = 189 ∧ (PySRFinds.markT 2).length = 49 :=
-  ⟨by decide +kernel, PySRFinds.markT_27⟩
+theorem twentyseven_marks : (markRf 27 27).1.length = 189 ∧ (ExactLaws.markT 2).length = 49 :=
+  ⟨by decide +kernel, ExactLaws.markT_27⟩
 
 end ClaimsA

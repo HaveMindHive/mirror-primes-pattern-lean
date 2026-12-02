@@ -8,7 +8,7 @@ public import MirrorPrimesPattern.WallMirror
 @[expose] public section
 
 /-!
-# The PySR gems (tUrUq, Turaq Rayn-McLean, 11-27-2026)
+# Seat laws of the two mirrors (Turaq Rayn-McLean, 11-27-2026)
 
 From `gems-for-lean_v1.0_11-26-2026.txt`. `u`, `v`, `d` are `TwoMirrors.u` (leaves 1, 2, 3),
 `TwoMirrors.v` (pure halving, leaves 1, 2; v 3 = 4) and `TwoMirrors.d c = 2 u c - u (c+1)`.

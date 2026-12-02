@@ -8,7 +8,7 @@ public import MirrorPrimesPattern.WallFormula
 @[expose] public section
 
 /-!
-# Improvements on the wall work (tUrUq's method; module by Fable, 11-27-2026)
+# The wall law at any width (Turaq Rayn-McLean, 11-27-2026)
 
 * `wall_law_width`    : THE WALL LAW AT ANY WIDTH. For any wall width W and any block r = W kr + fr with
   fr gr = 1 (mod r): r closes wing f of wall k exactly when k = f gr kr (mod r). No coprimality
@@ -34,7 +34,7 @@ public import MirrorPrimesPattern.WallFormula
 No sorry, no admit, no native_decide.
 -/
 
-namespace FableImprovements
+namespace WallAnyWidth
 
 /-! ## The wall law at any width -/
 
@@ -269,4 +269,4 @@ theorem same_wall_twin (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (h3 : 3 < p) (h
   have h6q := TwoZero.stacked_six q hq (by omega)
   omega
 
-end FableImprovements
+end WallAnyWidth

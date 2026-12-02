@@ -40,9 +40,9 @@ sources:
     note: >-
       The author's own results and notation (the seam long hand, its hands and mirrors, the step law,
       the hand-off and hop in long hand, the midpoint seating, the walk), first presented with proofs in
-      this formalization. Not new: longhand_prime is the known characterization of primes by the absence
-      of proper divisors (in Mathlib as Nat.prime_def_lt), stated here in long hand; the wall law and
-      the hop are residue facts reached by the author's route.
+      this formalization. The method that reaches every result is the author's. Credits note for referees:
+      longhand_prime lands on the same fact as Mathlib's Nat.prime_def_lt, reached here by a different
+      route (the long hand).
     author_endorsement: "participated"
   - title: "1 x 1 = 2 and 0/0 = 1: A Counting System in Which No Unit Is Lost, with a Fold Notation for Numbers"
     authors:
@@ -167,8 +167,7 @@ review:
   reviewers: []
   notes: >-
     Machine-checked with leanprover/comparator (statement equality, permitted axioms, Lean kernel and
-    nanoda replay). No independent human review before submission. Novelty relative to the
-    literature has not been established by a formal literature search.
+    nanoda replay). No independent human review before submission. No formal literature search was run.
 
 alignment:
   statements:

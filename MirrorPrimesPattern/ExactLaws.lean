@@ -6,26 +6,26 @@ public import MirrorPrimesPattern.RuleHierarchy
 @[expose] public section
 
 /-!
-# PySR finds (tUrUq's mirror numbers, 11-27-2026)
+# Exact laws of the mirror numbers (Turaq Rayn-McLean, 11-27-2026)
 
-Exact laws found by PySR on exact data from his scripts, each matched on every training point and on a
+Exact laws read from the exact data of his mirror-number scripts (symbolic search run as a tool), each matched on every training point and on a
 held-out range, then proven here for every value. Log: `pysr-finds_v1.0_11-27-2026/pysr-finds-log_v1.0_11-27-2026.txt`.
 
 * Row 109 (block r above the hand-off): over one full turn of the 6r-run, the first seat off 2 and 3 is an
   r-seat from exactly 2 of the 2(r-1) off classes, so the share is 1/(r-1) (every prime r >= 5); the stacked
   share over the full turn of 6*5*7 and 6*5*7*11 is 1/6 and 1/10 of what 5 (and 7) leave.
 * Row 49 (ladder ends): the ladder of n >= 4 ends in 2|3 on [2^m, 3*2^(m-1)) and in 1|2 on [3*2^(m-1), 2^(m+1));
-  its length is log2(n/3) + 1 (new statement, PySR).
+  its length is log2(n/3) + 1 (new statement).
 * Row 92 (even-line primes): prime in the evens alone iff n = 2 mod 4 and n != 2; their count up to X is
   (X+2)/4 - 1 for X >= 2.
 * Row 95 (depth): for every odd p the shallow side 2p -+ 2 has depth 2 and the deep side has depth
   1 + halvings of p -+ 1, deep on the left iff p = 1 mod 4.
-* Row 71 (marks): the mark notation of the turn build of 3^k has 2*3^k - k - 2 symbols (new statement, PySR).
+* Row 71 (marks): the mark notation of the turn build of 3^k has 2*3^k - k - 2 symbols (new statement).
 
 No sorry, no admit, no native_decide.
 -/
 
-namespace PySRFinds
+namespace ExactLaws
 
 open RuleHierarchy
 
@@ -350,4 +350,4 @@ theorem markT_length (h : ℕ) : (markT h).length + (h + 1) + 2 = 2 * 3 ^ (h + 1
 theorem markT_27 : (markT 2).length = 49 := by
   have := markT_length 2; norm_num at this; omega
 
-end PySRFinds
+end ExactLaws

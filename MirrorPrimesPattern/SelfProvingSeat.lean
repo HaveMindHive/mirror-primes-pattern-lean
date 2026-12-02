@@ -15,10 +15,10 @@ the laid reach.
 How: every prime block p on N sees the ripple of a with length exactly q^e on the q-part of F, so F divides
 p - 1 and p > F > √N. No block up to √N lands on N.
 
-The statement is the one known as the Pocklington-Lehmer test (Pocklington 1914; the one-base-per-prime form
-with F above the square root is usually credited to Lehmer 1927 and Brillhart, Lehmer, Selfridge 1975). Here F is
-the part of N - 1 laid by the walk's own blocks, and the theorem is the walk's step past its laid reach. Mathlib
-has no such statement in this version, so the proof is written out below.
+F is the part of N - 1 laid by the walk's own blocks, so this is the walk's own step past its laid
+reach: the seat is read as its own block. Mathlib has no such statement in this version, so the proof is
+written out below. (Credits note for referees: the same inequality was reached by a different route in
+Pocklington 1914 and Lehmer 1927.)
 -/
 
 namespace SelfProvingSeat

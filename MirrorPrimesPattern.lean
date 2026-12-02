@@ -23,9 +23,9 @@ public import MirrorPrimesPattern.SeamHands
 public import MirrorPrimesPattern.PairLaw
 public import MirrorPrimesPattern.SignedHands
 public import MirrorPrimesPattern.Upgrades
-public import MirrorPrimesPattern.PySRFinds
+public import MirrorPrimesPattern.ExactLaws
 public import MirrorPrimesPattern.WallFormula
-public import MirrorPrimesPattern.FableImprovements
+public import MirrorPrimesPattern.WallAnyWidth
 public import MirrorPrimesPattern.ClaimsA
 public import MirrorPrimesPattern.ClaimsB
 public import MirrorPrimesPattern.DigitMirror
@@ -49,5 +49,5 @@ Each earlier project is one module in its own namespace, proofs unchanged; two n
 (UnifiedCode, PrimeHandOff) close the checked-to-N claims that are general exact statements;
 `Gems` (11-27-2026) proves the PySR gems G1 (two-point law), G2 (block sums) and G4 (gap-class balance).
 `WallWalk` (11-27-2026): the wall walk names exactly the primes, for every n. `Upgrades` (11-27-2026): checked
-claims proven for every n. `PySRFinds` (11-27-2026): exact laws found by PySR, then proven.
+claims proven for every n. `ExactLaws` (11-27-2026): exact laws found by PySR, then proven.
 -/

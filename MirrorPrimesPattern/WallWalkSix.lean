@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import MirrorPrimesPattern.PrimeHandOff
 public import MirrorPrimesPattern.WallWalk
-public import MirrorPrimesPattern.FableImprovements
+public import MirrorPrimesPattern.WallAnyWidth
 
 @[expose] public section
 
@@ -82,7 +82,7 @@ theorem seat_test (n : ℕ) :
   constructor
   · rintro ⟨h5, hw, hall⟩
     refine ⟨h5, ?_⟩
-    rw [FableImprovements.walk_width 6 n (onWing_coprime n hw) (by omega)]
+    rw [WallAnyWidth.walk_width 6 n (onWing_coprime n hw) (by omega)]
     intro r hr hrW hrr hd
     have hr5 : 5 ≤ r := by
       by_contra hlt
