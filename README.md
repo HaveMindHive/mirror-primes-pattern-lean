@@ -46,9 +46,10 @@ These laws come from the author's construction and are stated and proven for the
 - **Mirror point** (`mirror_point`): for odd N and k >= 1, N splits clean into k parts exactly when N mod 2k = k.
 - **Ladder hand word** (`halving_ladder_hands`): for odd k, the hands of floor(N/2^i) in k parts are the binary digits of N XOR floor(N/k). One operation writes the whole ladder.
 - **Digits as hands** (`doubling_ladder_digit`): for even base b, odd k and j >= 1, the hand of b^j N in k parts is the parity of the j-th base-b digit of N/k after the point.
-- **Period and flip of the hand word** (`doubling_hands_period`, `doubling_hands_flip`): in base 2, for odd k:
-  - the hand word repeats after d steps whenever 2^d leaves 1 on k;
-  - when k >= 3, k does not cut N clean, and 2^h leaves k - 1 on k (the 1 = -1 point), every hand turns over after h steps.
+- **Period and flip of the hand word, in every base** (`base_hands_period`, `base_hands_flip`): for odd k and any base b,
+  - the hands of the ladder b^j N repeat after d steps whenever b^d leaves 1 on k;
+  - when k >= 3, k does not cut N clean, and b^h leaves k - 1 on k (the 1 = -1 point), every hand turns over after h steps. At that point the base and the block share nothing (`coprime_of_one_eq_neg_one`).
+  The base-2 forms are `doubling_hands_period`, `doubling_hands_flip`.
 - **Turned hand word** (`Periodicity`): the hands of P - N are the turned hands of N across the period.
 - **Nesting** (`PeriodicityNesting`): each new block lays r copies of the period, one strike per open seat. The strike phase is the wall law read at width P.
 - **Ladder law** (`ladder_law`): for odd N, H(N) = (N+1)/2 - (S(N) - 3 S(N/2) + 2 S(N/4)), where S(x) counts the split points (k, m) with k·m <= x.
@@ -65,7 +66,7 @@ These laws come from the author's construction and are stated and proven for the
 
 **The period** (`Periodicity`, `PeriodicityNesting`, `PeriodicityGaps`): the period and its two unlike centres, nesting, the equal share of every hand word, and the gap law. The gap law is proven under its stated hypothesis that no old gap is a multiple of the new block r. That hypothesis holds for every reach checked; proving it for every reach is open.
 
-**Hands from the digits** (`HandDigits`): `hand_in_part`, `hand_wing_even_row`, `halving_ladder_hands`, `doubling_ladder_digit`, `doubling_hands_period`, `doubling_hands_flip`.
+**Hands from the digits** (`HandDigits`): `hand_in_part`, `hand_wing_even_row`, `halving_ladder_hands`, `doubling_ladder_digit`, `doubling_hands_period`, `doubling_hands_flip`, `base_hands_period`, `base_hands_flip`, `coprime_of_one_eq_neg_one`.
 
 **The seat read as its own block** (`SelfProvingSeat`): `seat_proves_itself`. Take F dividing N - 1 with N < F^2. For each prime q dividing F, suppose some base's ripple comes round at N - 1 but not at (N - 1)/q. Then N is prime. In the method, F is the part of N - 1 laid by the walk's blocks, and this is the walk's step past its laid reach.
 
@@ -93,7 +94,6 @@ These laws come from the author's construction and are stated and proven for the
 ## Open, not yet in Lean
 
 - The mean step (ln 2 / 2)(2 - v) on rung v >= 2 of the ladder. It matches the numbers for v = 2 to 6.
-- The period and flip of the hand word in bases other than 2. They hold in every base tested (3, 4, 6, 10, 12).
 - A tighter hand line. Over odd N up to 10^8 the error never exceeds (1/2) sqrt(N), and the largest ratio, 0.4928, falls at N = 65.
 - The gap law without its hypothesis.
 

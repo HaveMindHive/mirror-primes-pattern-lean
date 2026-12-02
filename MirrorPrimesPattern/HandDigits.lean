@@ -105,6 +105,57 @@ theorem doubling_hands_flip (N k j h : ℕ) (hk : k % 2 = 1) (hk3 : 3 ≤ k) (hh
   rw [hc1, mul_one] at hc
   omega
 
+/-- D3. PERIOD IN EVERY BASE: for odd k and any base b, when b^d leaves 1 on block k the hands of the
+ladder b^j N repeat after d steps. -/
+theorem base_hands_period (b N k j d : ℕ) (hk : k % 2 = 1) (hd : b ^ d % k = 1) :
+    ForcedHand (b ^ (j + d) * N) k ↔ ForcedHand (b ^ j * N) k := by
+  rw [forcedHand_iff _ k (by omega), forcedHand_iff _ k (by omega), pow_add,
+    mul_comm (b ^ j) (b ^ d), mul_assoc, Nat.mul_mod, hd, one_mul, Nat.mod_mod]
+
+/-- At the 1 = -1 point the base and the block share nothing: b^h leaves k - 1 on k (k >= 3) forces
+b coprime to k. -/
+theorem coprime_of_one_eq_neg_one (b k h : ℕ) (hk3 : 3 ≤ k) (hh : b ^ h % k = k - 1) :
+    Nat.Coprime k b := by
+  have hh0 : h ≠ 0 := by
+    rintro rfl
+    rw [pow_zero, Nat.one_mod_eq_one.2 (by omega)] at hh
+    omega
+  have hdvd : k ∣ b ^ h + 1 := by
+    rw [Nat.dvd_iff_mod_eq_zero, Nat.add_mod, hh, Nat.one_mod_eq_one.2 (by omega),
+      Nat.sub_add_cancel (by omega), Nat.mod_self]
+  have hcp : Nat.Coprime k (b ^ h) := by
+    rw [Nat.coprime_comm, Nat.Coprime, ← Nat.dvd_one]
+    have h1 : Nat.gcd (b ^ h) k ∣ b ^ h + 1 := (Nat.gcd_dvd_right _ _).trans hdvd
+    have h2 : Nat.gcd (b ^ h) k ∣ b ^ h := Nat.gcd_dvd_left _ _
+    exact (Nat.dvd_add_right h2).1 h1
+  exact hcp.coprime_dvd_right (dvd_pow_self b hh0)
+
+/-- D4. THE 1 = -1 POINT IN EVERY BASE: for odd k >= 3 and any base b, when b^h leaves k - 1 on block k
+and k does not cut N clean, the hands of the ladder b^j N turn over after h steps. -/
+theorem base_hands_flip (b N k j h : ℕ) (hk : k % 2 = 1) (hk3 : 3 ≤ k) (hh : b ^ h % k = k - 1)
+    (hN : ¬ k ∣ N) :
+    ForcedHand (b ^ (j + h) * N) k ↔ ¬ ForcedHand (b ^ j * N) k := by
+  have hcop : Nat.Coprime k (b ^ j) :=
+    Nat.Coprime.pow_right _ (coprime_of_one_eq_neg_one b k h hk3 hh)
+  rw [forcedHand_iff _ k (by omega), forcedHand_iff _ k (by omega), pow_add,
+    mul_comm (b ^ j) (b ^ h), mul_assoc, Nat.mul_mod, hh]
+  have hx0 : b ^ j * N % k ≠ 0 := fun h0 => hN (hcop.dvd_of_dvd_mul_left (Nat.dvd_of_mod_eq_zero h0))
+  have hxk : b ^ j * N % k < k := Nat.mod_lt _ (by omega)
+  generalize b ^ j * N % k = x at hx0 hxk ⊢
+  have hy : (k - 1) * x % k < k := Nat.mod_lt _ (by omega)
+  have hsum : k ∣ (k - 1) * x % k + x := by
+    have e : (k - 1) * x + x = k * x := by
+      rw [← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel (by omega)]
+    rw [Nat.dvd_iff_mod_eq_zero, Nat.add_mod, Nat.mod_mod, ← Nat.add_mod, e, Nat.mul_mod_right]
+  obtain ⟨c, hc⟩ := hsum
+  have hc1 : c = 1 := by
+    rcases c with _ | _ | c
+    · omega
+    · rfl
+    · nlinarith
+  rw [hc1, mul_one] at hc
+  omega
+
 /-! Small checks. -/
 example : ForcedHand 11 5 := (forcedHand_iff 11 5 (by norm_num)).2 (by norm_num)
 example : Nat.testBit (11 ^^^ (11 / 5)) 0 = true := by decide
@@ -117,3 +168,5 @@ end HandDigits
 #print axioms HandDigits.doubling_ladder_digit
 #print axioms HandDigits.doubling_hands_period
 #print axioms HandDigits.doubling_hands_flip
+#print axioms HandDigits.base_hands_period
+#print axioms HandDigits.base_hands_flip
