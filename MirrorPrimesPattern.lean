@@ -43,6 +43,8 @@ public import MirrorPrimesPattern.MirrorClocks
 public import MirrorPrimesPattern.CombLayer
 public import MirrorPrimesPattern.GapLaw
 public import MirrorPrimesPattern.RungMean
+public import MirrorPrimesPattern.HandOffShare
+public import MirrorPrimesPattern.SeamMirror
 
 @[expose] public section
 

@@ -57,6 +57,8 @@ These laws come from the author's construction and are stated and proven for the
 - **Hand line** (`hand_line_sharp`): for every odd N, |H(N) - N(1 - ln 2)/2| <= sqrt(N) + 3/2. Past the split, the falling part counts and the smooth N/(2(m + 1)) are two alternating totals of the same sign, so they differ by at most the larger first term. (`hand_line` is the earlier bound (3/2) sqrt(N) + 3/2.)
 - **Half hand** (`half_hand`): for odd N >= 3, 2 H(N) + c(N) + 1 + B(N) + B(N - 1) = N, where c counts the clean splits and B the odd parts. Measured from the midpoint (B(N) + B(N - 1))/2, each clean split costs exactly half a hand.
 - **Doubling a seat** (`cleanCount_double`): for odd n >= 3 and v >= 1, the seat 2^v n has exactly one more clean split than n.
+- **The long hand read from the other end** (`seam_mirror_sum`): for a form S of N in k parts and a filled seam i, the term of seam i in S and the term of the mirror seam k - i in the mirror form add to N + 1.
+- **The hand-off share at every stack** (`stack_share`, `stack_share_ratio`): for any finite set S of blocks >= 5 and a block r >= 5 not in S, over one full turn of 6 (prod S) r, the off classes whose hand-off seat is on no block of S number 2 (r - 1) prod (p - 2), and block r takes exactly 2 prod (p - 2) of them: the share 1/(r - 1). The turns of 210 and 2310 are the cases S = {5}, r = 7 and S = {5, 7}, r = 11.
 - **Hand-off** (`longhand_hand_off`): for any two primes p > 3 and q = p + 2h, the centre p + h splits clean into halves exactly when h does not, and into thirds exactly when h does not.
 
 ## Full list of proven results

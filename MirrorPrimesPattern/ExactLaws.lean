@@ -13,7 +13,8 @@ held-out range, then proven here for every value. Log: `pysr-finds_v1.0_11-27-20
 
 * Row 109 (block r above the hand-off): over one full turn of the 6r-run, the first seat off 2 and 3 is an
   r-seat from exactly 2 of the 2(r-1) off classes, so the share is 1/(r-1) (every prime r >= 5); the stacked
-  share over the full turn of 6*5*7 and 6*5*7*11 is 1/6 and 1/10 of what 5 (and 7) leave.
+  share over the full turn of 6*5*7 and 6*5*7*11 is 1/6 and 1/10 of what 5 (and 7) leave. The share at every stack is
+  `HandOffShare.stack_share`.
 * Row 49 (ladder ends): the ladder of n >= 4 ends in 2|3 on [2^m, 3*2^(m-1)) and in 1|2 on [3*2^(m-1), 2^(m+1));
   its length is log2(n/3) + 1 (new statement).
 * Row 92 (even-line primes): prime in the evens alone iff n = 2 mod 4 and n != 2; their count up to X is
