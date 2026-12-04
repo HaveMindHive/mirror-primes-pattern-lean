@@ -92,7 +92,7 @@ These laws come from the author's construction and are stated and proven for the
 - `opposite_classes_three`: on the clock of 3 (base 10, and every base with 3 dividing b - 1 or b + 1), offsets 1 and 2 mod 3 never give two mirrors that are both primes above 3.
 - `mirror_two_ends`, `two_ends_clock`: the bottom digit a goes to the top place with weight w = b^m, so the clock reads the mirror of a + b y as a w + mirror(y).
 
-**The wall law at any width** (`WallAnyWidth`): `wall_law_width`, `wall_law_inverse`, `walk_width`, `prime_count_walls`.
+**The wall law at any width** (`WallAnyWidth`): `wall_law_width`, `wall_law_inverse`, `walk_width`, `wall_walk_width`, `prime_count_walls`; on walls of thirty, `wall_law_thirty` and `wall_walk_thirty`.
 
 ## Open, not yet in Lean
 
@@ -101,7 +101,7 @@ These laws come from the author's construction and are stated and proven for the
 ## Checking it
 
 - Toolchain `leanprover/lean4:v4.36.0-rc2`, Mathlib `v4.36.0-rc2`.
-- `Challenge.lean` states the eleven compared theorems; `Solution.lean` proves them from the library; `comparator.json` selects them. Checked by [leanprover/comparator](https://github.com/leanprover/comparator) on the Lean kernel and nanoda (`comparator-log_v1.1_11-29-2026.txt`).
+- `Challenge.lean` states the thirteen compared theorems (including `wall_law_thirty` and `wall_walk_thirty`, the two laws the wall walk finder runs on); `Solution.lean` proves them from the library; `comparator.json` selects them. Checked by [leanprover/comparator](https://github.com/leanprover/comparator) on the Lean kernel and nanoda (`comparator-log_v1.1_11-29-2026.txt`).
 - Plain-language statements of every compared theorem: `formalization.yaml`.
 - Build: `lake exe cache get && lake build`.
 

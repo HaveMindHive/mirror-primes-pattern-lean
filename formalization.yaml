@@ -74,7 +74,7 @@ classification:
 
 status:
   scope: >-
-    The eleven compared theorems in Challenge.lean (with the walk's definitions onWing, wallOf, lands, walk and the long hand's leftover, seamTerm, longHand, IsForm, CleanSplit and its hands SelfMirror, ForcedHand, handCount, cleanCount stated in full there) are fully proved in Solution.lean from the
+    The thirteen compared theorems in Challenge.lean (with the walk's definitions onWing, wallOf, lands, walk and the long hand's leftover, seamTerm, longHand, IsForm, CleanSplit and its hands SelfMirror, ForcedHand, handCount, cleanCount stated in full there) are fully proved in Solution.lean from the
     MirrorPrimesPattern library (25 modules, about 6300 lines), with no sorry.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -131,6 +131,16 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "walk_count"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "wall_law_thirty"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "wall_walk_thirty"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -257,6 +267,21 @@ alignment:
       note: >-
         Plain language: For N >= 3, the number of primes up to N is the number of seats the walk
         names up to N, plus 2 for the primes 2 and 3.
+    - source: "Wall law on walls of thirty"
+      lean: "wall_law_thirty"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: A block r = 30kr + fr divides the seat 30k + f exactly when it divides
+        k - f gr kr, where gr is the inverse of fr modulo r.
+    - source: "The walk on walls of thirty"
+      lean: "wall_walk_thirty"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Plain language: A seat n = 30k + f on one of the eight wings (1, 7, 11, 13, 17, 19, 23, 29), with
+        n >= 7, is prime exactly when no prime block r with r * r <= n closes it, that is, has
+        k = -f m (mod r) with m the inverse of 30 modulo r.
     - source: "Mirror clocks: the digit law"
       lean: "MirrorClocks.mirror_digit_law"
       module: "MirrorPrimesPattern.MirrorClocks"

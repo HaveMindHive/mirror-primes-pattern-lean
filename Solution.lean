@@ -94,6 +94,21 @@ theorem walk_names_the_primes (N : ℕ) :
 theorem walk_count (N : ℕ) (hN : 3 ≤ N) : (walk N).length + 2 = Nat.primeCounting N :=
   WallWalkSix.walk_count N hN
 
+/-- THE WALL LAW ON WALLS OF THIRTY: a block r = 30 kr + fr closes the seat 30 k + f exactly when
+k = f gr kr (mod r), where gr is the inverse of fr modulo r (r divides fr gr - 1). -/
+theorem wall_law_thirty (k f kr fr gr : ℤ) (hg : (30 * kr + fr) ∣ fr * gr - 1) :
+    (30 * kr + fr) ∣ 30 * k + f ↔ (30 * kr + fr) ∣ k - f * gr * kr :=
+  WallAnyWidth.wall_law_thirty k f kr fr gr hg
+
+/-- THE WALK ON WALLS OF THIRTY: a wing n = 30 k + f (n >= 7, n on one of the eight wings) is prime exactly
+when no prime block r prime to 30 with r * r <= n has k = -f m (mod r), m the inverse of 30 modulo r. -/
+theorem wall_walk_thirty (k f : ℤ) (n : ℕ) (hn : (n : ℤ) = 30 * k + f) (h7 : 7 ≤ n)
+    (hw : n % 30 = 1 ∨ n % 30 = 7 ∨ n % 30 = 11 ∨ n % 30 = 13 ∨
+          n % 30 = 17 ∨ n % 30 = 19 ∨ n % 30 = 23 ∨ n % 30 = 29) :
+    n.Prime ↔ ∀ r : ℕ, r.Prime → Nat.Coprime r 30 → r * r ≤ n →
+      ∀ m : ℤ, (r : ℤ) ∣ 30 * m - 1 → ¬ (r : ℤ) ∣ k + f * m :=
+  WallAnyWidth.wall_walk_thirty k f n hn h7 hw
+
 #print axioms step_law
 #print axioms hand_law
 #print axioms longhand_hand_off
@@ -105,3 +120,5 @@ theorem walk_count (N : ℕ) (hN : 3 ≤ N) : (walk N).length + 2 = Nat.primeCou
 #print axioms wall_law
 #print axioms walk_names_the_primes
 #print axioms walk_count
+#print axioms wall_law_thirty
+#print axioms wall_walk_thirty

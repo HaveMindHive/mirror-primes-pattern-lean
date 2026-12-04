@@ -12,7 +12,9 @@
     "hop_and_hand_off",
     "wall_law",
     "walk_names_the_primes",
-    "walk_count"
+    "walk_count",
+    "wall_law_thirty",
+    "wall_walk_thirty"
   ],
   "definition_names": [],
   "permitted_axioms": [
